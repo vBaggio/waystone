@@ -10,31 +10,24 @@
 
 **The lightweight, flexible alternative to traditional spec-driven development (SDD) frameworks.**
 
-Waystone is for software engineers, solo or in small teams, who want to build an MVP or scale a small project with Claude Code or Antigravity. You get what makes SDD work, which is agreeing on what to build before the code exists, without the pile of documents and fixed roles that usually comes with it.
+Waystone is for devs, solo or in small teams, who want to build an MVP or scale a small project with Claude Code or Antigravity. It takes the best of SDD, which is defining what to build before writing any code, and leaves out the ceremony of the big frameworks.
 
-You approve a one-page spec, agents build it with tests, a separate agent reviews it, and you validate the result. The stack, the conventions and how much the agent decides alone are up to you.
-
-```text
-→ light: one page per spec, up to five tasks
-→ flexible: your stack, your conventions, your review rules
-→ persistent: decisions and progress live in the repo
-→ proportional: extra review only where mistakes cost the most
-→ yours: you approve what gets built and what ships
-```
+You approve a one-page spec, one agent builds and tests it, another reviews it, and you validate the result at the end. The stack, the conventions and how much the agent can decide alone are up to you.
 
 ## Why Waystone?
 
-AI agents forget what you decided yesterday, fill gaps with guesses and call things done before they are. Most fixes for that add ceremony. Waystone adds the least that works:
+Ever tried an SDD framework and watched your agent spin up a dozen subagents, fill the repo with Markdown files and burn through your tokens before the first line of code? That is the problem Waystone tries to solve.
 
-- **Run `/clear` without fear.** Decisions, progress and open debts live in your repo as plain Markdown. A new session, another machine or a teammate picks up where you left off.
-- **Specs you will read.** One page and up to five tasks, where every criterion says how it will be proven.
-- **Done means proven.** The main session runs the tests itself, and a reviewer that did not write the code checks the block.
-- **Review that ends.** One round, and only blocking problems get fixed. Login, payments and the other areas you mark as sensitive get an extra review before the commit.
-- **Stay in the loop, or step away.** Copilot mode asks along the way. Autonomous mode decides, records every choice and brings you the result.
-- **A council for the hard calls.** When a decision is expensive to undo, independent agents argue it from different points of view, and you decide.
-- **Light on context.** The plugin adds about 400 tokens to a session. Everything else loads only when you run a command.
+Working with no process at all does not help either: the agent forgets what you decided yesterday, guesses when something is missing and says it is done too early. Waystone sits in the middle:
 
-Does your project need sign-off from several departments? A heavier process will serve you better.
+- You stay in control. No block gets built without your approval, and you are the one who validates the result. To follow closely, use copilot mode, which asks along the way. In autonomous mode, the agent decides, writes down what it decided and shows you at the end.
+- The process fits a small project. Each block of work has a single file, with a one-page spec and at most five tasks, and goes through one round of review.
+- It helps save tokens and context. Specs are short, each agent reads only what its task needs, and at most two work at the same time during the build and the review.
+- Decisions and progress live in the repo, in Markdown. You can run `/clear` between steps, change machines or move from Claude Code to Antigravity without losing what was agreed.
+- The review is done by another agent, which did not write the code, and only a serious problem holds the block. Login, payments and other sensitive areas get one more review.
+- For decisions that are expensive to undo, you can hear a council: two or three agents give separate opinions, and you decide.
+
+If your project needs sign-off from several departments, a heavier process will serve you better.
 
 **Jump to:** [Quick start](#quick-start) · [How it works](#how-it-works) · [Commands](#commands) · [What goes into your repo](#what-goes-into-your-repo) · [Modes](#copilot-or-autonomous) · [Review](#review) · [Requirements](#requirements)
 

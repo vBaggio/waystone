@@ -10,31 +10,24 @@
 
 **A alternativa leve e flexível aos frameworks tradicionais de desenvolvimento spec-driven (SDD).**
 
-O Waystone é para engenheiros de software, sozinhos ou em times pequenos, que querem construir um MVP ou escalar um projeto pequeno com o Claude Code ou o Antigravity. Você fica com o que faz o SDD funcionar, que é combinar o que será feito antes de existir código, sem a pilha de documentos e os papéis fixos que costumam vir junto.
+O Waystone é para devs, solo ou em times pequenos, que querem construir um MVP ou escalar um projeto pequeno com o Claude Code ou o Antigravity. Ele pega o que o SDD tem de melhor, que é definir bem o que vai ser construído antes de escrever código, e deixa de fora as cerimônias dos frameworks grandes.
 
-Você aprova uma spec de uma página, agentes implementam com testes, outro agente faz o review e você valida o resultado. A stack, as convenções e o quanto o agente decide sozinho ficam por sua conta.
-
-```text
-→ leve: uma página por spec, até cinco tarefas
-→ flexível: a sua stack, as suas convenções, as suas regras de review
-→ persistente: decisões e andamento ficam no repo
-→ proporcional: review extra só onde o erro custa mais caro
-→ seu: você aprova o que é feito e o que vai para o ar
-```
+Você aprova uma spec de uma página, um agente implementa e testa, outro faz o review e, no fim, você valida. A stack, as convenções e quanto o agente pode decidir sozinho são escolhas suas.
 
 ## Por que o Waystone?
 
-Agentes de IA esquecem o que você decidiu ontem, preenchem lacunas com palpites e dão por pronto o que não está. A maioria das soluções para isso acrescenta cerimônia. O Waystone acrescenta o mínimo que funciona:
+Já tentou usar um framework de SDD e viu o agente abrir uma dúzia de subagentes, encher o repo de arquivos Markdown e queimar os seus tokens antes da primeira linha de código? É esse o problema que o Waystone tenta resolver.
 
-- **Use `/clear` sem medo.** Decisões, andamento e débitos técnicos ficam no repo, em Markdown comum. Uma sessão nova, outra máquina ou um colega continua de onde você parou.
-- **Specs que você vai ler.** Uma página e até cinco tarefas, e cada critério diz como será provado.
-- **Pronto quer dizer provado.** A sessão principal roda os testes por conta própria, e um reviewer que não escreveu o código confere o bloco.
-- **Review que termina.** Uma rodada, e só o que bloqueia é corrigido. Login, pagamentos e as outras áreas que você marcar como sensíveis ganham um review extra antes do commit.
-- **Acompanhe de perto ou deixe rodar.** O modo copilot pergunta pelo caminho. O autonomous decide, registra cada escolha e traz o resultado.
-- **Um council para as decisões difíceis.** Quando a decisão é cara de desfazer, agentes independentes a discutem de pontos de vista diferentes, e você decide.
-- **Leve no contexto.** O plugin acrescenta cerca de 400 tokens à sessão. O resto só carrega quando você roda um comando.
+Trabalhar sem processo nenhum também não ajuda: o agente esquece o que foi decidido ontem, chuta quando falta informação e diz que terminou antes da hora. O Waystone fica no meio do caminho:
 
-O seu projeto precisa da aprovação de vários departamentos? Um processo mais pesado vai atender melhor.
+- Você continua no controle. Nenhum bloco é implementado sem a sua aprovação, e é você quem valida o resultado. Para acompanhar de perto, use o modo copilot, que pergunta pelo caminho. No autonomous, o agente decide, anota o que decidiu e mostra no fim.
+- O processo cabe em um projeto pequeno. Cada bloco de trabalho tem um arquivo só, com uma página de spec e no máximo cinco tarefas, e passa por uma rodada de review.
+- Ajuda a economizar tokens e contexto. As specs são curtas, cada agente lê só o que a tarefa pede, e no máximo dois trabalham ao mesmo tempo na implementação e no review.
+- Decisões e andamento ficam no repo, em Markdown. Dá para usar `/clear` entre as etapas, trocar de máquina ou passar do Claude Code para o Antigravity sem perder o que já foi combinado.
+- Quem faz o review é outro agente, que não escreveu o código, e só um problema grave trava o bloco. Login, pagamentos e outras áreas sensíveis passam por um review a mais.
+- Nas decisões caras de desfazer, você pode ouvir um council: dois ou três agentes opinam separadamente, e você decide.
+
+Se o seu projeto depende da aprovação de vários departamentos, um processo mais pesado vai servir melhor.
 
 **Ir para:** [Quick start](#quick-start) · [Como funciona](#como-funciona) · [Comandos](#comandos) · [O que entra no repo](#o-que-entra-no-repo) · [Modos](#copilot-ou-autonomous) · [Review](#review) · [Requisitos](#requisitos)
 
