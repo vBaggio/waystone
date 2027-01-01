@@ -1,0 +1,12 @@
+{
+  "name": "waystone",
+  "owner": { "name": "vBaggio", "url": "https://github.com/vBaggio" },
+  "metadata": { "description": "Waystone, a lightweight spec-driven workflow for Claude Code." },
+  "plugins": [
+    {
+      "name": "waystone",
+      "source": "./",
+      "description": "Lightweight spec-driven development for Claude Code: small blocks, memory in the repo and review based on risk."
+    }
+  ]
+}

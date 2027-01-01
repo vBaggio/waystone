@@ -1,0 +1,71 @@
+---
+name: setup
+description: Sets up Waystone in a project, or changes one part of an existing setup. Finds the stack, commands and conventions, interviews the user about the rest, and writes the project's own rules. Run once per project, and again to change a topic.
+argument-hint: "[standard | custom | a topic to change, such as: add an accessibility lens]"
+disable-model-invocation: true
+---
+
+Goal: write down how this project works, so the other Waystone skills can stay generic. Write only what the user confirmed. Rules invented on the first day are noise; the good ones come later, from real friction, through `/waystone:review`.
+
+Templates are in `${CLAUDE_SKILL_DIR}/templates/` and optional lenses in `${CLAUDE_SKILL_DIR}/lenses/`.
+
+**With a topic in the arguments and an existing `.claude/waystone.md`:** change only that topic, following the matching steps below. Topic: $ARGUMENTS
+
+## 1. Look before asking
+
+Read what exists: `CLAUDE.md`, `.claude/`, README, docs, build files, CI, lint settings, a few representative source files and the recent Git history. Work out the stack, commands, default branch, folder structure, conventions in use and the docs that already play a role below. In an existing project, conventions come from the code.
+
+If `/waystone:chart` already ran, its docs answer most of the interview: product, sensitive areas, commands, folder structure. Use them without asking again, and move what is under "For the setup" in the decisions file to its final place.
+
+If there is no code and no direction written down, recommend `/waystone:chart` first, because the rules depend on scope and stack. If the user prefers to go on, leave what does not exist yet as `to be defined`.
+
+If the project is not a Git repo, say that Waystone needs one and offer to run `git init`.
+
+## 2. Standard or custom
+
+Show in a few lines what you found and offer two paths, unless the arguments already choose one:
+
+- **Standard (recommended):** the choices in `${CLAUDE_SKILL_DIR}/presets/standard.md`. Ask only what that file says cannot be guessed, all at once.
+- **Custom:** the full interview in step 3.
+
+## 3. Interview
+
+Ask only what the repo cannot tell you. Use the question tool if there is one, a few questions at a time, each with your recommendation first. Skip what is already clear.
+
+1. **Product:** what it does, for whom, and the two or three rules that must never break.
+2. **People and language:** who approves, which areas they know less (those get extra lenses and plainer explanations), the language for conversation and docs, and the language for code.
+3. **Mode:** copilot stops at open decisions and pattern tasks. Autonomous decides, records, and brings everything at the end. This is the default; each block can change it.
+4. **Sensitive areas:** where a mistake costs the most, such as login, separation between customers, payments or untrusted files. Suggest them from the product and the code.
+5. **Commands:** affected tests, full check, how to run the app with throwaway data, and any check that CI does not run.
+6. **Code conventions:** confirm the ones you found. In a new or small project, agree on the folder structure and naming before the first block, because moving packages later is expensive.
+7. **Lenses:** behavior, bugs, security and code are always on. Offer `react` and `ui` if they fit, and propose one for any area the approver knows less.
+8. **Closing:** what "you can close it" authorizes: push only, push and pull request, or also the merge with CI green.
+9. **Docs:** where state, decisions, debts, topics and blocks live. Reuse what exists.
+
+**Not configurable, in either path.** If asked, explain that these are what makes the workflow hold:
+- The user approves the spec and validates the end of the block.
+- Sensitive tasks are reviewed before the commit.
+- Review is one round and fixes only what is blocking.
+- The agent stops before anything that cannot be undone.
+
+## 4. Show, then write
+
+Show the list of files to create or change, with the main content of each, and wait for approval. Never overwrite: merge into what exists, and ask when two rules conflict.
+
+Write the files in `.claude/` first, starting with `waystone.md`. Claude Code asks for permission to change that folder, even after the user approved the list. If it is denied, stop there and write nothing else, because `CLAUDE.md` would point to rules that do not exist.
+
+| File | From | Content |
+| --- | --- | --- |
+| `.claude/waystone.md` | `templates/waystone.md` | people, mode, sensitive areas, commands, Git, paths, lenses |
+| `CLAUDE.md` | `templates/claude-md.md` | short section, with the import of the state file |
+| `.claude/rules/<area>.md` | confirmed conventions | one file per area, with `paths:` in the frontmatter so it loads by itself |
+| `.claude/lenses/<name>.md` | `lenses/` or new | adapted to the project, with what does not apply removed |
+| state, decisions and debts | `templates/` | in the docs language |
+
+Keep the field labels of `waystone.md` in English, because the skills and the push guard look for them. Values can be in any language. Headings in the other docs follow the docs language.
+
+Everything in `CLAUDE.md` is read in every session, so keep it short and point to the rest.
+
+## 5. Close
+
+Check that every path and command you wrote exists or runs. List what was created and what was left open. Offer to commit. Blocks start from the base branch, so the setup has to reach it before the first one: say so, and explain how in this project. Then suggest `/clear` and `/waystone:brainstorm` for the first block.

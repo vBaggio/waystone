@@ -1,0 +1,33 @@
+# <Project>
+
+<One sentence: what it is and for whom.>
+
+@<state file>
+
+## How to work here
+
+- <Approver> decides what to build and where to start. The docs are context, not an execution plan.
+- Do not propose a plan or write code before being asked. When a decision is open, ask. The exception is autonomous mode.
+- Answer in <language>.
+
+## Workflow
+
+`/waystone:brainstorm` → `/waystone:spec` → `/waystone:implement` → `/waystone:review`. The settings are in `.claude/waystone.md`.
+
+- When resuming, check the spec against `git status` and `git log`.
+- A small fix, outside the sensitive areas and with no change in agreed behavior, skips brainstorm and spec: own branch, a fix with a test, one `waystone:reviewer` in one round, and <approver>'s approval.
+- New branches start from the base branch after a `git fetch`, with `--no-track`. Extra work never starts from a block that was not validated yet.
+- Push, pull request and merge only with <approver>'s approval.
+
+## What to read and write
+
+Read only what the task needs. Each fact lives in one place. Do not update docs the task did not change.
+
+- Decision for one block: its spec. For a subject with more blocks ahead: topics. For the whole project: decisions.
+- Task done: only the mark in the spec, in the same commit as the code.
+- Block opened or closed: the state file.
+
+## Always
+
+- <rule that must never break>
+- Secrets and real customer data never enter Git.
