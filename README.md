@@ -5,7 +5,7 @@
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-5b4a86?style=flat-square"></a>
 </p>
 
-<p align="center">English | <a href="README.pt-BR.md">Português</a></p>
+<p align="center">en | <a href="README.pt-BR.md">pt-br</a></p>
 
 **The lightweight, flexible alternative to traditional spec-driven development (SDD) frameworks.**
 
