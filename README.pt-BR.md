@@ -10,20 +10,20 @@
 
 **A alternativa leve e flexível aos frameworks tradicionais de desenvolvimento spec-driven (SDD).**
 
-O Waystone é para devs, solo ou em times pequenos, que querem construir um MVP ou escalar um projeto pequeno com o Claude Code ou o Antigravity. Ele mantém a melhor parte do SDD, que é combinar o que será feito antes de escrever código, e dispensa as cerimônias dos frameworks grandes.
+O Waystone é para devs, solo ou em times pequenos, que querem construir um MVP ou escalar um projeto pequeno com o Claude Code ou o Antigravity. A ideia central do SDD continua aqui: combinar o que será feito antes de escrever código. As cerimônias dos frameworks grandes ficam de fora.
 
-Na prática, você aprova uma spec de uma página, um agente implementa e testa, outro faz o review e você valida o resultado. Você fica no controle do começo ao fim, e a stack, as convenções e a autonomia do agente são escolhas suas.
+Você aprova uma spec de uma página, um agente implementa e testa, outro faz o review e, no fim, você valida. A stack, as convenções e quanto o agente pode decidir sozinho são escolhas suas.
 
 ## Por que o Waystone?
 
-Quem programa com agentes conhece a história: eles esquecem o que foi decidido ontem, preenchem as lacunas com palpites e dizem que terminaram antes da hora. O Waystone cuida disso com o mínimo de processo.
+Agentes esquecem o que foi decidido ontem e, quando falta informação, chutam. Também costumam dizer que terminaram antes da hora. O Waystone lida com isso sem virar mais um processo para você administrar:
 
-- **Você está no controle.** Um bloco só começa a ser implementado com a sua aprovação e só fecha com a sua validação. No modo copilot, o agente pergunta pelo caminho. No autonomous, ele decide, anota o que decidiu e mostra no fim.
-- **Feito para projetos menores.** Uma spec de uma página, até cinco tarefas e uma rodada de review. O seu tempo vai para o produto em vez do processo.
-- **Economiza tokens e contexto.** As specs são curtas, cada agente lê só o que a tarefa pede, e dá para usar `/clear` entre as etapas.
-- **Nada se perde entre sessões.** Decisões e andamento ficam no repo, em Markdown. Troque de máquina, ou passe do Claude Code para o Antigravity, e continue o trabalho.
-- **Outro agente confere o trabalho.** O review só barra o que é grave. Áreas sensíveis, como login e pagamentos, passam por um review a mais.
-- **Decisões difíceis ganham um council.** Quando voltar atrás sai caro, agentes independentes opinam antes de você decidir.
+- Você continua no controle. Nenhum bloco é implementado sem a sua aprovação, e é você quem valida o resultado. Para acompanhar de perto, use o modo copilot, que pergunta pelo caminho. No autonomous, o agente decide, anota o que decidiu e mostra no fim.
+- O processo cabe em um projeto pequeno: uma página de spec, no máximo cinco tarefas e uma rodada de review por bloco.
+- Ajuda a economizar tokens e contexto, porque as specs são curtas e cada agente lê só o que a tarefa pede.
+- Decisões e andamento ficam no repo, em Markdown. Dá para usar `/clear` entre as etapas, trocar de máquina ou passar do Claude Code para o Antigravity sem perder o que já foi combinado.
+- Quem faz o review é outro agente, que não escreveu o código, e só um problema grave trava o bloco. Login, pagamentos e outras áreas sensíveis passam por um review a mais.
+- Nas decisões caras de desfazer, você pode ouvir um council: dois ou três agentes opinam separadamente, e você decide.
 
 Se o seu projeto depende da aprovação de vários departamentos, um processo mais pesado vai servir melhor.
 
