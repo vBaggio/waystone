@@ -10,31 +10,21 @@
 
 **A alternativa leve e flexível aos frameworks tradicionais de desenvolvimento spec-driven (SDD).**
 
-O Waystone é para engenheiros de software, sozinhos ou em times pequenos, que querem construir um MVP ou escalar um projeto pequeno com o Claude Code ou o Antigravity. Você fica com o que faz o SDD funcionar, que é combinar o que será feito antes de existir código, sem a pilha de documentos e os papéis fixos que costumam vir junto.
+O Waystone é para engenheiros de software, sozinhos ou em times pequenos, que querem construir um MVP ou escalar um projeto pequeno com o Claude Code ou o Antigravity. Ele mantém a melhor parte do SDD, que é combinar o que será feito antes de escrever código, e dispensa a pilha de documentos e os papéis fixos.
 
-Você aprova uma spec de uma página, agentes implementam com testes, outro agente faz o review e você valida o resultado. A stack, as convenções e o quanto o agente decide sozinho ficam por sua conta.
-
-```text
-→ leve: uma página por spec, até cinco tarefas
-→ flexível: a sua stack, as suas convenções, as suas regras de review
-→ persistente: decisões e andamento ficam no repo
-→ proporcional: review extra só onde o erro custa mais caro
-→ seu: você aprova o que é feito e o que vai para o ar
-```
+Na prática, você aprova uma spec de uma página, um agente implementa e testa, outro faz o review e você valida o resultado. A stack, as convenções e a autonomia do agente são escolhas suas.
 
 ## Por que o Waystone?
 
-Agentes de IA esquecem o que você decidiu ontem, preenchem lacunas com palpites e dão por pronto o que não está. A maioria das soluções para isso acrescenta cerimônia. O Waystone acrescenta o mínimo que funciona:
+Quem programa com agentes conhece a história: eles esquecem o que foi decidido ontem, preenchem as lacunas com palpites e dizem que terminaram antes da hora. O Waystone cuida disso com o mínimo de processo.
 
-- **Use `/clear` sem medo.** Decisões, andamento e débitos técnicos ficam no repo, em Markdown comum. Uma sessão nova, outra máquina ou um colega continua de onde você parou.
-- **Specs que você vai ler.** Uma página e até cinco tarefas, e cada critério diz como será provado.
-- **Pronto quer dizer provado.** A sessão principal roda os testes por conta própria, e um reviewer que não escreveu o código confere o bloco.
-- **Review que termina.** Uma rodada, e só o que bloqueia é corrigido. Login, pagamentos e as outras áreas que você marcar como sensíveis ganham um review extra antes do commit.
-- **Acompanhe de perto ou deixe rodar.** O modo copilot pergunta pelo caminho. O autonomous decide, registra cada escolha e traz o resultado.
-- **Um council para as decisões difíceis.** Quando a decisão é cara de desfazer, agentes independentes a discutem de pontos de vista diferentes, e você decide.
-- **Leve no contexto.** O plugin acrescenta cerca de 400 tokens à sessão. O resto só carrega quando você roda um comando.
+- **Nada se perde entre sessões.** Decisões e andamento ficam no repo, em Markdown. Dá para usar `/clear`, trocar de máquina ou passar do Claude Code para o Antigravity e continuar o trabalho.
+- **A spec é curta, e você lê inteira.** Ela cabe em uma página, e cada critério diz como será provado.
+- **Outro agente confere o trabalho.** O review tem uma rodada e só barra o que é grave. Áreas sensíveis, como login e pagamentos, passam por um review a mais.
+- **Você escolhe o quanto participa.** No modo copilot, o agente pergunta pelo caminho. No autonomous, ele decide, anota o que decidiu e mostra no fim.
+- **Decisões difíceis ganham um council.** Quando voltar atrás sai caro, agentes independentes dão a sua opinião antes de você decidir.
 
-O seu projeto precisa da aprovação de vários departamentos? Um processo mais pesado vai atender melhor.
+Se o seu projeto depende da aprovação de vários departamentos, um processo mais pesado vai servir melhor.
 
 **Ir para:** [Quick start](#quick-start) · [Como funciona](#como-funciona) · [Comandos](#comandos) · [O que entra no repo](#o-que-entra-no-repo) · [Modos](#copilot-ou-autonomous) · [Review](#review) · [Requisitos](#requisitos)
 

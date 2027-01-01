@@ -10,31 +10,21 @@
 
 **The lightweight, flexible alternative to traditional spec-driven development (SDD) frameworks.**
 
-Waystone is for software engineers, solo or in small teams, who want to build an MVP or scale a small project with Claude Code or Antigravity. You get what makes SDD work, which is agreeing on what to build before the code exists, without the pile of documents and fixed roles that usually comes with it.
+Waystone is for software engineers, solo or in small teams, who want to build an MVP or scale a small project with Claude Code or Antigravity. It keeps the best part of SDD, which is agreeing on what to build before writing code, and drops the pile of documents and the fixed roles.
 
-You approve a one-page spec, agents build it with tests, a separate agent reviews it, and you validate the result. The stack, the conventions and how much the agent decides alone are up to you.
-
-```text
-→ light: one page per spec, up to five tasks
-→ flexible: your stack, your conventions, your review rules
-→ persistent: decisions and progress live in the repo
-→ proportional: extra review only where mistakes cost the most
-→ yours: you approve what gets built and what ships
-```
+In practice, you approve a one-page spec, one agent builds and tests it, another reviews it, and you validate the result. The stack, the conventions and how much the agent decides alone are your call.
 
 ## Why Waystone?
 
-AI agents forget what you decided yesterday, fill gaps with guesses and call things done before they are. Most fixes for that add ceremony. Waystone adds the least that works:
+If you code with agents, you know the story: they forget what you decided yesterday, fill the gaps with guesses and say they are done too early. Waystone takes care of that with as little process as possible.
 
-- **Run `/clear` without fear.** Decisions, progress and open debts live in your repo as plain Markdown. A new session, another machine or a teammate picks up where you left off.
-- **Specs you will read.** One page and up to five tasks, where every criterion says how it will be proven.
-- **Done means proven.** The main session runs the tests itself, and a reviewer that did not write the code checks the block.
-- **Review that ends.** One round, and only blocking problems get fixed. Login, payments and the other areas you mark as sensitive get an extra review before the commit.
-- **Stay in the loop, or step away.** Copilot mode asks along the way. Autonomous mode decides, records every choice and brings you the result.
-- **A council for the hard calls.** When a decision is expensive to undo, independent agents argue it from different points of view, and you decide.
-- **Light on context.** The plugin adds about 400 tokens to a session. Everything else loads only when you run a command.
+- **Nothing gets lost between sessions.** Decisions and progress live in the repo, in Markdown. You can run `/clear`, change machines or move from Claude Code to Antigravity and keep working.
+- **The spec is short enough to read.** It fits on one page, and every criterion says how it will be proven.
+- **Another agent checks the work.** The review is one round and only stops what is serious. Sensitive areas, such as login and payments, get one more review.
+- **You choose how involved you are.** In copilot mode, the agent asks along the way. In autonomous mode, it decides, writes down what it decided and shows you at the end.
+- **Hard decisions get a council.** When going back would be expensive, independent agents give their opinion before you decide.
 
-Does your project need sign-off from several departments? A heavier process will serve you better.
+If your project needs sign-off from several departments, a heavier process will serve you better.
 
 **Jump to:** [Quick start](#quick-start) · [How it works](#how-it-works) · [Commands](#commands) · [What goes into your repo](#what-goes-into-your-repo) · [Modes](#copilot-or-autonomous) · [Review](#review) · [Requirements](#requirements)
 
