@@ -16,11 +16,13 @@ Você aprova uma spec de uma página, um agente implementa e testa, outro faz o 
 
 ## Por que o Waystone?
 
-Agentes esquecem o que foi decidido ontem e, quando falta informação, chutam. Também costumam dizer que terminaram antes da hora. O Waystone lida com isso sem virar mais um processo para você administrar:
+Já tentou usar um framework de SDD e viu o agente abrir uma dúzia de subagentes, encher o repo de arquivos Markdown e queimar os seus tokens antes da primeira linha de código? É esse o problema que o Waystone tenta resolver.
+
+Trabalhar sem processo nenhum também não ajuda: o agente esquece o que foi decidido ontem, chuta quando falta informação e diz que terminou antes da hora. O Waystone fica no meio do caminho:
 
 - Você continua no controle. Nenhum bloco é implementado sem a sua aprovação, e é você quem valida o resultado. Para acompanhar de perto, use o modo copilot, que pergunta pelo caminho. No autonomous, o agente decide, anota o que decidiu e mostra no fim.
-- O processo cabe em um projeto pequeno: uma página de spec, no máximo cinco tarefas e uma rodada de review por bloco.
-- Ajuda a economizar tokens e contexto, porque as specs são curtas e cada agente lê só o que a tarefa pede.
+- O processo cabe em um projeto pequeno. Cada bloco de trabalho tem um arquivo só, com uma página de spec e no máximo cinco tarefas, e passa por uma rodada de review.
+- Ajuda a economizar tokens e contexto. As specs são curtas, cada agente lê só o que a tarefa pede, e no máximo dois trabalham ao mesmo tempo na implementação e no review.
 - Decisões e andamento ficam no repo, em Markdown. Dá para usar `/clear` entre as etapas, trocar de máquina ou passar do Claude Code para o Antigravity sem perder o que já foi combinado.
 - Quem faz o review é outro agente, que não escreveu o código, e só um problema grave trava o bloco. Login, pagamentos e outras áreas sensíveis passam por um review a mais.
 - Nas decisões caras de desfazer, você pode ouvir um council: dois ou três agentes opinam separadamente, e você decide.

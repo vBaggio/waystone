@@ -16,11 +16,13 @@ You approve a one-page spec, one agent builds and tests it, another reviews it, 
 
 ## Why Waystone?
 
-Agents forget what you decided yesterday, and when something is missing, they guess. They also tend to say they are done too early. Waystone deals with that without becoming one more process for you to manage:
+Ever tried an SDD framework and watched your agent spin up a dozen subagents, fill the repo with Markdown files and burn through your tokens before the first line of code? That is the problem Waystone tries to solve.
+
+Working with no process at all does not help either: the agent forgets what you decided yesterday, guesses when something is missing and says it is done too early. Waystone sits in the middle:
 
 - You stay in control. No block gets built without your approval, and you are the one who validates the result. To follow closely, use copilot mode, which asks along the way. In autonomous mode, the agent decides, writes down what it decided and shows you at the end.
-- The process fits a small project: one page of spec, at most five tasks and one round of review per block.
-- It helps save tokens and context, because specs are short and each agent reads only what its task needs.
+- The process fits a small project. Each block of work has a single file, with a one-page spec and at most five tasks, and goes through one round of review.
+- It helps save tokens and context. Specs are short, each agent reads only what its task needs, and at most two work at the same time during the build and the review.
 - Decisions and progress live in the repo, in Markdown. You can run `/clear` between steps, change machines or move from Claude Code to Antigravity without losing what was agreed.
 - The review is done by another agent, which did not write the code, and only a serious problem holds the block. Login, payments and other sensitive areas get one more review.
 - For decisions that are expensive to undo, you can hear a council: two or three agents give separate opinions, and you decide.
