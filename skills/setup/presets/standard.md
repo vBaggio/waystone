@@ -22,7 +22,7 @@ Skip what the repo, the docs or the conversation already answer.
 | Branches | `b<n>-<name>` for a block, `fix/<name>` for a small fix, always from the remote base branch |
 | Docs | state, decisions, debts, topics and blocks in `docs/`; roadmap and product context if they exist |
 | Commands | the ones found in the repo |
-| Code conventions | one rules file per area, with what the code or the chart already shows. A rule a machine can check becomes lint or a test |
+| Code conventions | one rules file per area, with what the code or the kickoff docs already show. A rule a machine can check becomes lint or a test |
 | Browser tests, if the project has them | the central paths, login and separation between customers, up to five new ones per block. Variations go in faster tests |
 | Pattern tasks | the first module and the first screen stop for approval, and their paths go to the rules file |
 

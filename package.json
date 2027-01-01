@@ -1,0 +1,17 @@
+{
+  "name": "waystone-sdd",
+  "version": "0.3.0",
+  "description": "Lightweight, flexible spec-driven development for Claude Code and Antigravity.",
+  "type": "module",
+  "bin": { "waystone": "bin/waystone.js" },
+  "files": ["bin"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "bash scripts/build-agents.sh",
+    "test": "bash tests/guard-push.test.sh && bash tests/plugin.test.sh && node --test tests/installer.test.js"
+  },
+  "repository": { "type": "git", "url": "git+https://github.com/vbaggio/waystone.git" },
+  "homepage": "https://github.com/vbaggio/waystone",
+  "license": "MIT",
+  "keywords": ["spec-driven-development", "claude-code", "antigravity", "ai-agents", "workflow"]
+}

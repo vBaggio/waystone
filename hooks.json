@@ -1,0 +1,10 @@
+{
+  "waystone-push-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [{ "type": "command", "command": "bash ./scripts/guard-push.sh", "timeout": 10 }]
+      }
+    ]
+  }
+}

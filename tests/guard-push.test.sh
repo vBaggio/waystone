@@ -8,8 +8,11 @@ new onmain main; new onblock main; new plain main
 mkdir -p "$tmp"/{onmain,onblock}/.waystone
 echo '- **Protected branches:** `main`, `release`' | tee "$tmp/onmain/.waystone/config.md" > "$tmp/onblock/.waystone/config.md"
 git -C "$tmp/onblock" switch -qc b1-login
-check() { # expected exit code, repo, command
-  total=$((total+1))
+check() { # expected exit code, repo, command. Runs once in each tool's format.
+  total=$((total+2)); local out want=""
+  out=$(jq -n --arg c "$3" --arg d "$tmp/$2" '{cwd:$d,workspacePaths:[$d],toolCall:{name:"run_command",args:{CommandLine:$c}}}' | bash "$here/scripts/guard-push.sh" 2>/dev/null); got=$?
+  [[ $1 == 2 ]] && want=deny
+  [[ $got == 0 && "$(jq -r '.decision // empty' <<<"$out")" == "$want" ]] || { fails=$((fails+1)); echo "FAIL antigravity want '$want' got $got '$out': [$2] $3"; }
   jq -n --arg c "$3" --arg d "$tmp/$2" '{cwd:$d,tool_input:{command:$c}}' | bash "$here/scripts/guard-push.sh" 2>/dev/null; got=$?
   [[ $got == "$1" ]] || { fails=$((fails+1)); echo "FAIL want $1 got $got: [$2] $3"; }
 }

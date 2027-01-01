@@ -10,7 +10,7 @@ Goal: reach a scope you and the approver understand the same way. No code and no
 
 Read `.waystone/config.md` first: it has the approver, language, paths and Git rules. If it does not exist, ask the user to run `/waystone:setup` and stop.
 
-A `/clear` erases the conversation, but not the block's draft. If the state file points to a draft of this block, switch to its branch, read it and continue from there.
+A new session erases the conversation, but not the block's draft. If the state file points to a draft of this block, switch to its branch, read it and continue from there.
 
 1. Read only what touches the subject: the product context, the subject's file in topics, and this block's part of the debts. A closed decision is not reopened without a new reason. The index in the decisions file says where each subject was decided. From a related earlier block, read only the Result, and its Decisions if you will change what it did.
 2. Talk: a few questions at a time, each with your recommendation. Whatever the code or the docs can answer, find out instead of asking.

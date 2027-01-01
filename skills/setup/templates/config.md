@@ -1,6 +1,6 @@
 # Waystone
 
-Read by the Waystone skills, agents and push guard. Change it with `/waystone:setup <topic>`.
+Read by the Waystone skills, agents and push guard. Change it with `/waystone:setup <topic>`. Antigravity lists the same commands and agents without the `waystone:` prefix.
 
 ## People and language
 
@@ -34,7 +34,7 @@ Read by the Waystone skills, agents and push guard. Change it with `/waystone:se
 
 ## Paths
 
-- **Rules:** `.claude/rules/`
+- **Rules:** `.waystone/rules/`
 - **State:** `docs/state.md`
 - **Decisions:** `docs/decisions.md`
 - **Debts:** `docs/debts.md`

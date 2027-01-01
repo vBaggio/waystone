@@ -2,12 +2,14 @@
 # Stops the agent from pushing straight to a protected branch.
 # Acts only in projects that have .waystone/config.md. Needs jq; without it, the guard is off.
 # It reads the command before it runs, so switching branch and pushing must be separate commands.
+# Serves Claude Code (.claude-plugin/plugin.json) and Antigravity (hooks.json), which send and expect different JSON.
 # This catches accidents. It is not a security barrier: use branch protection on the server for that.
 command -v jq >/dev/null || exit 0
 input=$(cat)
-cmd=$(jq -r '.tool_input.command // empty' <<<"$input")
+cmd=$(jq -r '.tool_input.command // .toolCall.args.CommandLine // empty' <<<"$input")
 [[ "$cmd" == *push* ]] || exit 0
-cwd=$(jq -r '.cwd // empty' <<<"$input")
+antigravity=$(jq -r 'if .toolCall then 1 else empty end' <<<"$input")
+cwd=$(jq -r '[.toolCall.args.Cwd, .cwd, .workspacePaths[0]?] | map(select(. != null and . != "")) | first // empty' <<<"$input")
 [[ -n "$cwd" ]] || cwd=${CLAUDE_PROJECT_DIR:-.}
 
 # Text inside a heredoc is usually a file being written, not a command.
@@ -61,7 +63,9 @@ while read -r seg; do
     done
   fi
   if [[ -n "$blocked" ]]; then
-    echo "Waystone: pushing straight to a protected branch is blocked. Push the block's branch and open a pull request." >&2
+    msg="Waystone: pushing straight to a protected branch is blocked. Push the block's branch and open a pull request."
+    [[ -n "$antigravity" ]] && { jq -n --arg r "$msg" '{decision:"deny",reason:$r}'; exit 0; }
+    echo "$msg" >&2
     exit 2
   fi
 done <<<"$segments"

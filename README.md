@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="https://code.claude.com/docs/en/plugins"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude_Code-plugin-1fa0a0?style=flat-square"></a>
+  <a href="https://antigravity.google/docs/plugins"><img alt="Antigravity plugin" src="https://img.shields.io/badge/Antigravity-plugin-3f7fd0?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-5b4a86?style=flat-square"></a>
 </p>
 
@@ -9,7 +10,7 @@
 
 **The lightweight, flexible alternative to traditional spec-driven development (SDD) frameworks.**
 
-Waystone is for software engineers, solo or in small teams, who want to build an MVP or scale a small project with Claude Code. You get what makes SDD work, which is agreeing on what to build before the code exists, without the pile of documents and fixed roles that usually comes with it.
+Waystone is for software engineers, solo or in small teams, who want to build an MVP or scale a small project with Claude Code or Antigravity. You get what makes SDD work, which is agreeing on what to build before the code exists, without the pile of documents and fixed roles that usually comes with it.
 
 You approve a one-page spec, agents build it with tests, a separate agent reviews it, and you validate the result. The stack, the conventions and how much the agent decides alone are up to you.
 
@@ -64,28 +65,52 @@ You:      You can close it.
 
 ## Quick start
 
-**1. Install.** In Claude Code:
+**1. Install.** In your terminal:
+
+```bash
+npx vbaggio/waystone
+```
+
+It finds Claude Code and Antigravity on your machine and installs the plugin with their own commands. Run it again to update. Support for Antigravity is experimental.
+
+<details>
+<summary>Install without npx</summary>
+
+**Claude Code**
+
+In a session:
 
 ```text
-/plugin marketplace add vBaggio/waystone
+/plugin marketplace add vbaggio/waystone
 /plugin install waystone@waystone
 ```
 
 Or in your terminal:
 
 ```bash
-claude plugin marketplace add vBaggio/waystone
+claude plugin marketplace add vbaggio/waystone
 claude plugin install waystone@waystone
 ```
 
-If the commands do not show up, restart Claude Code.
+**Antigravity**
 
-**2. Prepare the project.** Open Claude Code in the project's folder.
+With the [Antigravity CLI](https://antigravity.google/docs/cli/install):
 
-| Your project | Run |
-| --- | --- |
-| New, still an idea | `/waystone:chart <your idea>`, then `/waystone:setup` |
-| Already has code | `/waystone:setup` |
+```bash
+agy plugin install https://github.com/vbaggio/waystone
+```
+
+</details>
+
+If the commands do not show up, start a new session. Antigravity lists them without the prefix: `/waystone:spec` is `/spec`.
+
+**2. Prepare the project.** Open your tool in the project's folder, new or existing, and run:
+
+```text
+/waystone:setup
+```
+
+It checks if the project has a clear direction. If it is still an idea, or the docs are thin or out of date, it offers to work that out with you first. Then it writes the config.
 
 Commit the result to your main branch. Blocks start from there.
 
@@ -100,7 +125,7 @@ Each command tells you the next one. You can run `/clear` between steps, because
 ## How it works
 
 ```text
-once per project     chart (new projects)  →  setup
+once per project     setup  (calls kickoff if the direction is not clear)
 
 for each block       brainstorm  →  spec  →  implement  →  review
 you                  decide         approve                 validate and close
@@ -112,23 +137,25 @@ Small fixes skip the brainstorm and the spec: ask for the fix, and it gets its o
 
 ## Commands
 
-### `/waystone:chart [idea]`
-
-Settles where a new project is going before any code: who it is for, what the MVP includes, the architecture and a short roadmap.
-
-- **Council:** for decisions that are expensive to undo, two or three agents give independent opinions, each from a different point of view. You see where they disagree, and you decide.
-- **Writes:** product context, decisions and roadmap, in `docs/`.
-- **Stops:** for your approval of the final summary.
-- **Skip it** if the project already has a direction.
-
 ### `/waystone:setup [standard | custom | topic]`
 
-Writes down how your project works, so the other commands can follow it. It reads the repo first and asks only about what it could not find.
+Start here, in a new or an existing project. Writes down how your project works, so the other commands can follow it. It reads the repo first and asks only about what it could not find.
 
+- **Direction first:** if the docs do not say who the product is for, what is in scope, the main architecture decisions and what comes next, it shows what is missing and offers `kickoff`. You can go on without it.
 - **`standard`** uses ready-made choices, taken from a real product built by one engineer. It asks who approves, the language, the sensitive areas and the rules your product must never break.
 - **`custom`** goes through every choice with you.
 - **A topic** changes one part later: `/waystone:setup add an accessibility lens`.
-- **Writes:** `.waystone/config.md`, code conventions, review lenses and a short section in `CLAUDE.md`. It shows the list before writing.
+- **Writes:** `.waystone/config.md`, code conventions, review lenses and a short section in `AGENTS.md`. It shows the list before writing.
+
+### `/waystone:kickoff [idea]`
+
+Settles where the project is going: who it is for, what the MVP includes, the architecture and a short roadmap. `setup` calls it when needed, and you can run it yourself when the direction changes.
+
+- **New project:** starts from your idea and works it out with you.
+- **Existing project:** reviews the docs against the code, shows what is good, thin, stale or conflicting, and proposes how to fill the gaps. You choose if the good docs stay as they are or move to the Waystone format, and nothing changes without your approval.
+- **Council:** for decisions that are expensive to undo, two or three agents give independent opinions, each from a different point of view. You see where they disagree, and you decide.
+- **Writes:** product context, decisions and roadmap, in `docs/`.
+- **Stops:** for your approval of the final summary.
 
 ### `/waystone:brainstorm [idea]`
 
@@ -165,20 +192,21 @@ Closes the block. It runs every check, reviews the whole block once, fixes what 
 ```text
 .waystone/
   config.md        who approves, sensitive areas, commands, Git rules, paths
+  rules/           your code conventions, one file per area
   lenses/          extra review lenses, if you chose any
-.claude/rules/     your code conventions, one file per area
-CLAUDE.md          a short section about the workflow
+AGENTS.md          a short section about the workflow
+CLAUDE.md          one line that imports AGENTS.md
 docs/
   state.md         where the project is now, in up to 10 lines
   decisions.md     decisions for the whole project
   debts.md         what was left for later
   blocks/          one file per block
   topics/          decisions about subjects with more blocks ahead
-  product.md       product context, if you used chart
-  roadmap.md       roadmap, if you used chart
+  product.md       product context, if you used kickoff
+  roadmap.md       roadmap, if you used kickoff
 ```
 
-It is all plain Markdown, and you can edit it by hand. The setup can use other paths if your docs already have a place.
+It is all plain Markdown, and you can edit it by hand. Both tools read the same files, so a block started in one can continue in the other. The setup can use other paths if your docs already have a place.
 
 Prompts are in English. Conversations and project docs follow the language you choose.
 
@@ -207,35 +235,30 @@ The reviewer is a separate agent that did not write the code. It looks through l
 
 ## Requirements
 
-- [Claude Code](https://code.claude.com/docs/en/overview)
+- [Claude Code](https://code.claude.com/docs/en/overview) or [Antigravity](https://antigravity.google)
 - [Git](https://git-scm.com)
 
 <details>
 <summary>Optional tools</summary>
 
+- **[Node.js](https://nodejs.org)** 18 or later, to install with `npx`.
 - **[jq](https://jqlang.org)** turns on the push guard, a hook that stops the agent from pushing straight to `main` or another protected branch. Without it, everything else works the same. The guard catches accidents, so keep branch protection on in your Git host. It only acts in projects with `.waystone/config.md`.
 - **[GitHub CLI](https://cli.github.com)** lets the agent open and merge pull requests on GitHub.
 
 </details>
 
-Waystone is made for Claude Code, because it depends on its agents and hooks. Support for other tools may come later.
-
 ## Update and uninstall
 
-```bash
-claude plugin marketplace update waystone
-claude plugin update waystone@waystone
-```
-
-```bash
-claude plugin uninstall waystone@waystone
-```
+| | Claude Code | Antigravity |
+| --- | --- | --- |
+| Update | `npx vbaggio/waystone`, or `claude plugin marketplace update waystone`, then `claude plugin update waystone@waystone` | `npx vbaggio/waystone`, or `agy plugin install https://github.com/vbaggio/waystone` |
+| Uninstall | `claude plugin uninstall waystone@waystone` | `agy plugin uninstall waystone` |
 
 Uninstalling keeps the files in your repo.
 
 ## Feedback
 
-Found a problem or have an idea? [Open an issue](https://github.com/vBaggio/waystone/issues).
+Found a problem or have an idea? [Open an issue](https://github.com/vbaggio/waystone/issues).
 
 ## License
 
