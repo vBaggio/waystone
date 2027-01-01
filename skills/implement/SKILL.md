@@ -12,16 +12,16 @@ Read `.waystone/config.md` first. If it does not exist, ask the user to run `/wa
 
 **Before:** check the branch, that the spec is approved, and `git status`. Uncommitted changes can be an interrupted task: understand them before going on, and discard nothing without asking.
 
-**Mode:** the one in the arguments ($ARGUMENTS) wins, then a request from the user in this conversation, then the spec, then the default in `.waystone/config.md`. A `/goal`, or asking you to decide and report at the end, means autonomous.
+**Mode:** the one written with the command wins, then a request from the user in this conversation, then the spec, then the default in `.waystone/config.md`. A `/goal`, or asking you to decide and report at the end, means autonomous.
 
 For each open task, in dependency order:
 
-1. **Delegate.** Pass the path of the spec and the task number. A sensitive task goes with `model: opus`; the others use the agent's default.
+1. **Delegate.** Pass the path of the spec and the task number. If the tool lets you choose the model per call, a sensitive task goes with the strongest one (in Claude Code, `model: opus`); the others use the agent's default.
 2. **Check.** Run the affected tests yourself, once: the agent saying "done" is not proof. Read the diff.
 3. **Only a sensitive task is reviewed before the commit:** one `waystone:reviewer`, once, with the lenses behavior, bugs and security. Stage only the task's files and pass `git diff --cached`. The other tasks are reviewed at the end of the block.
 4. **One commit:** the code and the task marked in the spec. No other document.
 
-**In parallel:** at most two agents, only if the tasks do not depend on each other or touch the same files. Use `isolation: worktree` and ask each one to commit on its own temporary branch. Bring one at a time with `git cherry-pick -n` and follow steps 2 to 4.
+**In parallel:** at most two agents, only if the tasks do not depend on each other or touch the same files. Give each one its own Git worktree (in Claude Code, `isolation: worktree`; in Antigravity, `Workspace: branch`) and ask each one to commit on its own temporary branch. Bring one at a time with `git cherry-pick -n` and follow steps 2 to 4.
 
 **Pattern task, in copilot mode:** it becomes the pattern only with the approver's approval. Show how it works, with images if it is a screen, explain the code in terms the approver knows, and wait. Once approved, write its path in the area's file in the rules folder set in `.waystone/config.md`.
 

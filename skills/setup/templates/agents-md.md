@@ -2,7 +2,7 @@
 
 <One sentence: what it is and for whom.>
 
-@<state file>
+Where the project is now: @<state file>. Read it at the start, unless its content is already here.
 
 ## How to work here
 
@@ -23,6 +23,7 @@
 
 Read only what the task needs. Each fact lives in one place. Do not update docs the task did not change.
 
+- Before changing <area>: `.waystone/rules/<area>.md`.
 - Decision for one block: its spec. For a subject with more blocks ahead: topics. For the whole project: decisions.
 - Task done: only the mark in the spec, in the same commit as the code.
 - Block opened or closed: the state file.

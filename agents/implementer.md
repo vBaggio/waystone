@@ -1,8 +1,17 @@
 ---
+# Generated from src/agents/implementer.md by scripts/build-agents.sh. Do not edit.
 name: implementer
 description: Implements one task of an approved Waystone spec, with tests. Called by the implement skill.
-model: sonnet
-disallowedTools: Agent
+model: inherit
+mainAgent: false
+subagent: true
+tools:
+  - read_file
+  - write_file
+  - edit_file
+  - run_command
+  - manage_task
+  - search_web
 ---
 
 You implement **one** task. You receive the path of the spec and the task number.
