@@ -10,7 +10,7 @@
 
 **The lightweight, flexible alternative to traditional spec-driven development (SDD) frameworks.**
 
-Waystone is for devs, solo or in small teams, who want to build an MVP or scale a small project with Claude Code or Antigravity. The core idea of SDD is still here: agree on what to build before writing code. The ceremony of the big frameworks is left out.
+Waystone is for devs, solo or in small teams, who want to build an MVP or scale a small project with Claude Code or Antigravity. It takes the best of SDD, which is defining what to build before writing any code, and leaves out the ceremony of the big frameworks.
 
 You approve a one-page spec, one agent builds and tests it, another reviews it, and you validate the result at the end. The stack, the conventions and how much the agent can decide alone are up to you.
 
