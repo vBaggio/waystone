@@ -1,9 +1,11 @@
 ---
 name: spec
 description: Writes the spec of a Waystone block whose scope is already agreed, and waits for approval. Use after the Waystone brainstorm.
+metadata:
+  internal: true
 ---
 
-Read `.claude/waystone.md` first. If it does not exist, ask the user to run `/waystone:setup` and stop.
+Read `.waystone/config.md` first. If it does not exist, ask the user to run `/waystone:setup` and stop.
 
 1. Use the branch and the draft from the brainstorm. With no draft, create the branch and the file by the rules in step 4 of `/waystone:brainstorm`.
 2. Rewrite the block's file using the template below, without losing what the draft recorded. Nothing stays open: ask what is missing. It fits on one page.
@@ -12,7 +14,7 @@ Read `.claude/waystone.md` first. If it does not exist, ask the user to run `/wa
 Rules:
 - Every criterion says how it is proven. Without proof, it is not a criterion.
 - Up to five tasks. If it does not fit, split the block. A task delivers testable behavior, not a layer.
-- Mark as **sensitive** every task that touches a sensitive area of `waystone.md`.
+- Mark as **sensitive** every task that touches a sensitive area of `.waystone/config.md`.
 - Mark as **pattern** the first task of its kind, such as the first module or the first screen. The rest of the project will copy it, so it gets its own stop.
 - The spec is enough for the agent: point to the files and the exact sections each task uses. Do not paste code or repeat what is in the docs.
 - Decisions for this block go in Decisions, one line each, with the reason. For a new subject, add a line to the index in the decisions file.

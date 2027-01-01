@@ -5,8 +5,8 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 fails=0; total=0
 new() { git init -q -b "$2" "$tmp/$1"; git -C "$tmp/$1" -c user.name=t -c user.email=t@example.com -c commit.gpgsign=false commit -q --allow-empty -m x; }
 new onmain main; new onblock main; new plain main
-mkdir -p "$tmp"/{onmain,onblock}/.claude
-echo '- **Protected branches:** `main`, `release`' | tee "$tmp/onmain/.claude/waystone.md" > "$tmp/onblock/.claude/waystone.md"
+mkdir -p "$tmp"/{onmain,onblock}/.waystone
+echo '- **Protected branches:** `main`, `release`' | tee "$tmp/onmain/.waystone/config.md" > "$tmp/onblock/.waystone/config.md"
 git -C "$tmp/onblock" switch -qc b1-login
 check() { # expected exit code, repo, command
   total=$((total+1))

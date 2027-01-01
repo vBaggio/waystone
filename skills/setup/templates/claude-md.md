@@ -12,7 +12,7 @@
 
 ## Workflow
 
-`/waystone:brainstorm` → `/waystone:spec` → `/waystone:implement` → `/waystone:review`. The settings are in `.claude/waystone.md`.
+`/waystone:brainstorm` → `/waystone:spec` → `/waystone:implement` → `/waystone:review`. The settings are in `.waystone/config.md`.
 
 - When resuming, check the spec against `git status` and `git log`.
 - A small fix, outside the sensitive areas and with no change in agreed behavior, skips brainstorm and spec: own branch, a fix with a test, one `waystone:reviewer` in one round, and <approver>'s approval.

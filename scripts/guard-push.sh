@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Stops the agent from pushing straight to a protected branch.
-# Acts only in projects that have .claude/waystone.md. Needs jq; without it, the guard is off.
+# Acts only in projects that have .waystone/config.md. Needs jq; without it, the guard is off.
 # It reads the command before it runs, so switching branch and pushing must be separate commands.
 # This catches accidents. It is not a security barrier: use branch protection on the server for that.
 command -v jq >/dev/null || exit 0
@@ -32,11 +32,11 @@ while read -r seg; do
     [[ "$dir" == /* ]] || dir=$cwd/$dir
   fi
   root=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null) || continue
-  [[ -f "$root/.claude/waystone.md" ]] || continue
+  [[ -f "$root/.waystone/config.md" ]] || continue
 
-  # Protected: main, master, the remote's default branch and "Protected branches" in waystone.md.
+  # Protected: main, master, the remote's default branch and "Protected branches" in config.md.
   protected=" main master $(git -C "$root" symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null | sed 's#^origin/##') "
-  protected+="$(sed -nE 's/^- \*\*Protected branches:\*\*//p' "$root/.claude/waystone.md" | tr -d '`' | tr ',' ' ') "
+  protected+="$(sed -nE 's/^- \*\*Protected branches:\*\*//p' "$root/.waystone/config.md" | tr -d '`' | tr ',' ' ') "
   branch=$(git -C "$dir" symbolic-ref --short HEAD 2>/dev/null)
   is_protected() { [[ -n "$1" && "$protected" == *" $1 "* ]]; }
 

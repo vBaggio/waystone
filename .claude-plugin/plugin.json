@@ -1,7 +1,7 @@
 {
   "name": "waystone",
   "description": "Lightweight spec-driven development for Claude Code: small blocks, memory in the repo and review based on risk.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": { "name": "vBaggio", "url": "https://github.com/vBaggio" },
   "homepage": "https://github.com/vBaggio/waystone",
   "repository": "https://github.com/vBaggio/waystone",
