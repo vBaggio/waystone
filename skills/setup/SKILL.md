@@ -3,17 +3,19 @@ name: setup
 description: Sets up Waystone in a project, or changes one part of an existing setup. Finds the stack, commands and conventions, interviews the user about the rest, and writes the project's own rules. Run once per project, and again to change a topic.
 argument-hint: "[standard | custom | a topic to change, such as: add an accessibility lens]"
 disable-model-invocation: true
+metadata:
+  internal: true
 ---
 
 Goal: write down how this project works, so the other Waystone skills can stay generic. Write only what the user confirmed. Rules invented on the first day are noise; the good ones come later, from real friction, through `/waystone:review`.
 
 Templates are in `${CLAUDE_SKILL_DIR}/templates/` and optional lenses in `${CLAUDE_SKILL_DIR}/lenses/`.
 
-**With a topic in the arguments and an existing `.claude/waystone.md`:** change only that topic, following the matching steps below. Topic: $ARGUMENTS
+**With a topic in the arguments and an existing `.waystone/config.md`:** change only that topic, following the matching steps below. Topic: $ARGUMENTS
 
 ## 1. Look before asking
 
-Read what exists: `CLAUDE.md`, `.claude/`, README, docs, build files, CI, lint settings, a few representative source files and the recent Git history. Work out the stack, commands, default branch, folder structure, conventions in use and the docs that already play a role below. In an existing project, conventions come from the code.
+Read what exists: `CLAUDE.md`, `AGENTS.md`, `.claude/`, README, docs, build files, CI, lint settings, a few representative source files and the recent Git history. Work out the stack, commands, default branch, folder structure, conventions in use and the docs that already play a role below. In an existing project, conventions come from the code.
 
 If `/waystone:chart` already ran, its docs answer most of the interview: product, sensitive areas, commands, folder structure. Use them without asking again, and move what is under "For the setup" in the decisions file to its final place.
 
@@ -52,17 +54,17 @@ Ask only what the repo cannot tell you. Use the question tool if there is one, a
 
 Show the list of files to create or change, with the main content of each, and wait for approval. Never overwrite: merge into what exists, and ask when two rules conflict.
 
-Write the files in `.claude/` first, starting with `waystone.md`. Claude Code asks for permission to change that folder, even after the user approved the list. If it is denied, stop there and write nothing else, because `CLAUDE.md` would point to rules that do not exist.
+Write `.waystone/config.md` first, then the rules, and `CLAUDE.md` last, so it never points to something that does not exist. Claude Code asks for permission to change `.claude/`, even after the user approved the list. If it is denied, write the rules to `.waystone/rules/` and set that path in the config.
 
 | File | From | Content |
 | --- | --- | --- |
-| `.claude/waystone.md` | `templates/waystone.md` | people, mode, sensitive areas, commands, Git, paths, lenses |
+| `.waystone/config.md` | `templates/config.md` | people, mode, sensitive areas, commands, Git, paths, lenses |
 | `CLAUDE.md` | `templates/claude-md.md` | short section, with the import of the state file |
 | `.claude/rules/<area>.md` | confirmed conventions | one file per area, with `paths:` in the frontmatter so it loads by itself |
-| `.claude/lenses/<name>.md` | `lenses/` or new | adapted to the project, with what does not apply removed |
+| `.waystone/lenses/<name>.md` | `lenses/` or new | adapted to the project, with what does not apply removed |
 | state, decisions and debts | `templates/` | in the docs language |
 
-Keep the field labels of `waystone.md` in English, because the skills and the push guard look for them. Values can be in any language. Headings in the other docs follow the docs language.
+Keep the field labels of `.waystone/config.md` in English, because the skills and the push guard look for them. Values can be in any language. Headings in the other docs follow the docs language.
 
 Everything in `CLAUDE.md` is read in every session, so keep it short and point to the rest.
 

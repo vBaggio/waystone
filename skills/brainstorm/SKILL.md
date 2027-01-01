@@ -1,11 +1,14 @@
 ---
 name: brainstorm
 description: Opens a block of work in a Waystone project. Talks through the problem and the scope before the spec. Use when the user wants to start a block or think an idea through.
+argument-hint: "[what you want to build]"
+metadata:
+  internal: true
 ---
 
 Goal: reach a scope you and the approver understand the same way. No code and no spec here.
 
-Read `.claude/waystone.md` first: it has the approver, language, paths and Git rules. If it does not exist, ask the user to run `/waystone:setup` and stop.
+Read `.waystone/config.md` first: it has the approver, language, paths and Git rules. If it does not exist, ask the user to run `/waystone:setup` and stop.
 
 A `/clear` erases the conversation, but not the block's draft. If the state file points to a draft of this block, switch to its branch, read it and continue from there.
 

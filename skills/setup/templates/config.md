@@ -34,6 +34,7 @@ Read by the Waystone skills, agents and push guard. Change it with `/waystone:se
 
 ## Paths
 
+- **Rules:** `.claude/rules/`
 - **State:** `docs/state.md`
 - **Decisions:** `docs/decisions.md`
 - **Debts:** `docs/debts.md`
@@ -45,4 +46,4 @@ Read by the Waystone skills, agents and push guard. Change it with `/waystone:se
 ## Lenses
 
 - **Core:** behavior, bugs, security, code
-- **Extra:** <name, file in `.claude/lenses/` and when it applies, or none>
+- **Extra:** <name, file in `.waystone/lenses/` and when it applies, or none>

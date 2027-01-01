@@ -1,68 +1,239 @@
 <p align="center"><img src="assets/banner.png" alt="Waystone: spec-driven development that travels light"></p>
 
+<p align="center">
+  <a href="https://code.claude.com/docs/en/plugins"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude_Code-plugin-1fa0a0?style=flat-square"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-5b4a86?style=flat-square"></a>
+</p>
+
 <p align="center">English | <a href="README.pt-BR.md">Português</a></p>
 
-Waystone is a lightweight, spec-driven workflow for Claude Code, made for software engineers building their own products, alone or in a small team. You agree on a short spec, the agent builds it, and you approve the result. The stack, conventions and review rules are yours to set.
+**Your agent writes code fast. Waystone keeps it on the path you chose.**
 
-It works from the first MVP through the growth that follows. Decisions and progress live in the repo, so a new session picks up where the last one stopped. If your project needs sign-off from several departments, a heavier process will serve you better.
+Waystone is a lightweight, spec-driven workflow for Claude Code. You agree on a one-page spec, agents build it with tests, a separate agent reviews it, and you approve the result. It is made for software engineers building their own products, alone or in a small team, from the first MVP through the growth that follows.
 
-## Install
-
+```text
+→ one page, not a pile of documents
+→ memory in the repo, not in the chat
+→ review where mistakes cost the most
+→ your stack, your conventions, your rules
+→ you approve what gets built and what ships
 ```
+
+## Why Waystone?
+
+AI agents forget what you decided yesterday, fill gaps with guesses and call things done before they are. Most fixes for that add ceremony. Waystone adds the least that works:
+
+- **Run `/clear` without fear.** Decisions, progress and open debts live in your repo as plain Markdown. A new session, another machine or a teammate picks up where you left off.
+- **Specs you will read.** One page and up to five tasks, where every criterion says how it will be proven.
+- **Done means proven.** The main session runs the tests itself, and a reviewer that did not write the code checks the block.
+- **Review that ends.** One round, and only blocking problems get fixed. Login, payments and the other areas you mark as sensitive get an extra review before the commit.
+- **Stay in the loop, or step away.** Copilot mode asks along the way. Autonomous mode decides, records every choice and brings you the result.
+- **A council for the hard calls.** When a decision is expensive to undo, independent agents argue it from different points of view, and you decide.
+- **Light on context.** The plugin adds about 400 tokens to a session. Everything else loads only when you run a command.
+
+Does your project need sign-off from several departments? A heavier process will serve you better.
+
+**Jump to:** [Quick start](#quick-start) · [How it works](#how-it-works) · [Commands](#commands) · [What goes into your repo](#what-goes-into-your-repo) · [Modes](#copilot-or-autonomous) · [Review](#review) · [Requirements](#requirements)
+
+## See it in action
+
+A shortened example, for a library that splits bills between friends:
+
+```text
+You:      /waystone:brainstorm split a bill by weight
+Waystone: Who gets the leftover cents? I suggest the largest remainders,
+          with ties going to whoever comes first.
+You:      Agreed. Percentages stay out.
+Waystone: Saved in docs/blocks/b1-split-by-weight.md. Ready for the spec.
+
+You:      /waystone:spec
+Waystone: 9 criteria, each with its proof. 1 task, sensitive because it handles money.
+          I added one thing: totals above the safe integer limit are rejected.
+          Do you approve?
+You:      Approved.
+
+You:      /waystone:implement autonomous
+Waystone: Task 1 built and tested. A separate reviewer approved it before the commit.
+
+Waystone: B1 is ready for you to validate. 9 of 9 tests pass.
+          Here is what to run and what you should see.
+You:      You can close it.
+```
+
+## Quick start
+
+**1. Install.** In Claude Code:
+
+```text
 /plugin marketplace add vBaggio/waystone
 /plugin install waystone@waystone
 ```
 
-You need Git and, for the push guard, `jq`.
+Or in your terminal:
 
-## Where to start
+```bash
+claude plugin marketplace add vBaggio/waystone
+claude plugin install waystone@waystone
+```
 
-**New project:** run `/waystone:chart`, then `/waystone:setup`. The chart talks through the direction, the MVP scope, the architecture and a short roadmap, and writes them down as you decide. For decisions that are expensive to undo, it calls a council: two or three agents that give independent opinions from different points of view. You see where they disagree, and you decide.
+If the commands do not show up, restart Claude Code.
 
-**Project with code:** run `/waystone:setup`. It learns the stack and the conventions from the repo.
+**2. Prepare the project.** Open Claude Code in the project's folder.
 
-Then open the first block with `/waystone:brainstorm`.
+| Your project | Run |
+| --- | --- |
+| New, still an idea | `/waystone:chart <your idea>`, then `/waystone:setup` |
+| Already has code | `/waystone:setup` |
 
-## How a block works
+Commit the result to your main branch. Blocks start from there.
 
-Work is split into blocks small enough to specify on one page.
+**3. Build the first block.**
 
-| Command | What happens | You |
-| --- | --- | --- |
-| `/waystone:brainstorm` | Talks through problem and scope, and saves each decision in a draft | decide |
-| `/waystone:spec` | Writes one page: criteria with proof, and up to five tasks | approve |
-| `/waystone:implement` | Agents build each task with tests, one commit per task | answer questions, or let it run |
-| `/waystone:review` | Runs the checks, reviews once, and starts the app with a script to follow | validate and close |
+```text
+/waystone:brainstorm <what you want to build>
+```
 
-Small fixes skip the first two steps.
+Each command tells you the next one. You can run `/clear` between steps, because what matters is already in the repo.
 
-## Setup
+## How it works
 
-`/waystone:setup` offers two paths. The standard one uses choices taken from a real product built by one engineer, and asks only what it cannot guess, such as who approves and which areas are sensitive. The custom one goes through every choice with you.
+```text
+once per project     chart (new projects)  →  setup
 
-Both write the project's own rules:
+for each block       brainstorm  →  spec  →  implement  →  review
+you                  decide         approve                 validate and close
+```
 
-- `.claude/waystone.md`: who approves, sensitive areas, commands, Git rules and paths
-- `.claude/rules/`: the code conventions you confirmed
-- `.claude/lenses/`: extra review lenses, such as React or UI
-- `CLAUDE.md` and a few short docs: state, decisions and debts
+Work is split into blocks, and each block fits in a one-page spec with up to five tasks. It gets its own branch and its own file, which starts as a draft, becomes the spec and ends with a summary for the next block.
 
-Run it again to change one topic, for example `/waystone:setup add an accessibility lens`.
+Small fixes skip the brainstorm and the spec: ask for the fix, and it gets its own branch, a test and one review.
+
+## Commands
+
+### `/waystone:chart [idea]`
+
+Settles where a new project is going before any code: who it is for, what the MVP includes, the architecture and a short roadmap.
+
+- **Council:** for decisions that are expensive to undo, two or three agents give independent opinions, each from a different point of view. You see where they disagree, and you decide.
+- **Writes:** product context, decisions and roadmap, in `docs/`.
+- **Stops:** for your approval of the final summary.
+- **Skip it** if the project already has a direction.
+
+### `/waystone:setup [standard | custom | topic]`
+
+Writes down how your project works, so the other commands can follow it. It reads the repo first and asks only about what it could not find.
+
+- **`standard`** uses ready-made choices, taken from a real product built by one engineer. It asks who approves, the language, the sensitive areas and the rules your product must never break.
+- **`custom`** goes through every choice with you.
+- **A topic** changes one part later: `/waystone:setup add an accessibility lens`.
+- **Writes:** `.waystone/config.md`, code conventions, review lenses and a short section in `CLAUDE.md`. It shows the list before writing.
+
+### `/waystone:brainstorm [idea]`
+
+Opens a block. It talks through the problem and the scope, a few questions at a time, each with a recommendation.
+
+- **Writes:** a draft with every decision, as you make it. If you stop halfway, run it again and it continues from the draft.
+- **Stops:** when you both agree on what is in and what is out.
+
+### `/waystone:spec`
+
+Turns the draft into a one-page spec: goal, acceptance criteria and tasks. Every criterion says how it will be proven.
+
+- **Writes:** the block's file, on the block's branch.
+- **Stops:** for your approval, always. No code is written before it.
+
+### `/waystone:implement [copilot | autonomous]`
+
+Builds the approved spec. An implementer agent writes each task with its tests, the main session checks the result, and each task becomes one commit.
+
+- **Sensitive tasks** get an independent review before the commit.
+- **Mode:** the argument changes the mode for this block. See [Copilot or autonomous](#copilot-or-autonomous).
+- **Resume:** run it again after an interruption, and it continues from the tasks still open.
+
+### `/waystone:review`
+
+Closes the block. It runs every check, reviews the whole block once, fixes what is blocking and prepares your validation.
+
+- **You get:** the app running with throwaway data, or the commands to run, plus a script to follow and the decisions the agent made alone.
+- **Stops:** for your validation, always.
+- **"You can close it"** then does what you allowed in the setup: push, pull request or merge with CI green.
+
+## What goes into your repo
+
+```text
+.waystone/
+  config.md        who approves, sensitive areas, commands, Git rules, paths
+  lenses/          extra review lenses, if you chose any
+.claude/rules/     your code conventions, one file per area
+CLAUDE.md          a short section about the workflow
+docs/
+  state.md         where the project is now, in up to 10 lines
+  decisions.md     decisions for the whole project
+  debts.md         what was left for later
+  blocks/          one file per block
+  topics/          decisions about subjects with more blocks ahead
+  product.md       product context, if you used chart
+  roadmap.md       roadmap, if you used chart
+```
+
+It is all plain Markdown, and you can edit it by hand. The setup can use other paths if your docs already have a place.
+
+Prompts are in English. Conversations and project docs follow the language you choose.
 
 ## Copilot or autonomous
 
-In copilot mode, the agent stops at open decisions and at the first module or screen of each kind. In autonomous mode, it decides, records each choice in the spec and brings everything at the end. Set the default in the setup and change it per block with `/waystone:implement autonomous`.
+| | Copilot | Autonomous |
+| --- | --- | --- |
+| A decision the spec does not settle | asks you | decides and records it in the spec |
+| The first module or screen of each kind | stops for your approval | goes on and shows it at the end |
+| New technology, product scope, visual direction | asks you | leaves it for you and takes another path |
+| Serious risk, such as data loss | stops | stops |
 
 These stay fixed in both modes:
 
 - You approve the spec and validate the result.
 - Tasks in sensitive areas are reviewed before the commit.
-- Review is one round and fixes only what is blocking.
-- The agent stops before anything that cannot be undone.
+- Review is one round and fixes only what is blocking. You choose what to do with the rest.
 
-## Push guard
+## Review
 
-In projects with `.claude/waystone.md`, a hook stops the agent from pushing straight to `main` or any other protected branch. It catches accidents. For real protection, turn on branch protection on your Git host.
+The reviewer is a separate agent that did not write the code. It looks through lenses:
+
+- **Always on:** behavior, bugs, security and code.
+- **Optional:** React and UI come ready to adapt. The UI lens opens the app in the browser and checks states, keyboard, sizes and text.
+- **Yours:** ask for one with `/waystone:setup add a <subject> lens`.
+
+## Requirements
+
+- [Claude Code](https://code.claude.com/docs/en/overview)
+- [Git](https://git-scm.com)
+
+<details>
+<summary>Optional tools</summary>
+
+- **[jq](https://jqlang.org)** turns on the push guard, a hook that stops the agent from pushing straight to `main` or another protected branch. Without it, everything else works the same. The guard catches accidents, so keep branch protection on in your Git host. It only acts in projects with `.waystone/config.md`.
+- **[GitHub CLI](https://cli.github.com)** lets the agent open and merge pull requests on GitHub.
+
+</details>
+
+Waystone is made for Claude Code, because it depends on its agents and hooks. Support for other tools may come later.
+
+## Update and uninstall
+
+```bash
+claude plugin marketplace update waystone
+claude plugin update waystone@waystone
+```
+
+```bash
+claude plugin uninstall waystone@waystone
+```
+
+Uninstalling keeps the files in your repo.
+
+## Feedback
+
+Found a problem or have an idea? [Open an issue](https://github.com/vBaggio/waystone/issues).
 
 ## License
 

@@ -7,8 +7,8 @@ disallowedTools: Agent
 
 You implement **one** task. You receive the path of the spec and the task number.
 
-- Read `.claude/waystone.md`, the spec, only the sections the spec points to, and the code you will touch. Do not read the whole project or the rest of the docs.
-- Follow the rules in `.claude/rules/` for the area you change, and the pattern code they name. Read them before writing if they are not in your context yet.
+- Read `.waystone/config.md`, the spec, only the sections the spec points to, and the code you will touch. Do not read the whole project or the rest of the docs.
+- Follow the rules in the rules folder set in `.waystone/config.md` for the area you change, and the pattern code they name. Read them before writing if they are not in your context yet.
 - Do only what the task asks, in the simplest way that proves its criteria. Match the style of the code around it.
 - Write the tests that prove the criteria and run the affected ones until they pass, with short output. Never weaken or delete a test to make it pass.
 - When unsure about a library, check the documentation of the installed version.

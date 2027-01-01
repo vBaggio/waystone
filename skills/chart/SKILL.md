@@ -2,6 +2,8 @@
 name: chart
 description: Charts a project before its first Waystone block. Settles the direction, the MVP scope, the architecture and a short roadmap, with a council of independent advisors for decisions that are expensive to undo. Use at the start of a project, or when its direction changes.
 argument-hint: "[what you want to build]"
+metadata:
+  internal: true
 ---
 
 Goal: agree on where the project is going and what comes first, with enough detail to open the first block. No code here. Starting point: $ARGUMENTS
@@ -9,7 +11,7 @@ Goal: agree on where the project is going and what comes first, with enough deta
 **Where it fits.** In a new project, this is the first command, before `/waystone:setup`: the rules of a project depend on its scope and stack, so they come after. In a project with code it is optional. Start from what the code and docs already decided, and cover only what is missing.
 
 **Before starting:**
-- If `.claude/waystone.md` exists, follow its approver, language, paths and Git rules. If not, the approver is the user, the language is the one they are using, and the docs go to the default paths in step 6. Do not ask about the rest: the setup will.
+- If `.waystone/config.md` exists, follow its approver, language, paths and Git rules. If not, the approver is the user, the language is the one they are using, and the docs go to the default paths in step 6. Do not ask about the rest: the setup will.
 - If the folder is not a Git repo, offer to run `git init`.
 - In a new repo with no code, work on the current branch. Otherwise, run `git fetch` and create `docs/chart` from the base branch with `--no-track`.
 
@@ -58,4 +60,4 @@ Add what must be proven or obtained outside the code, and before which block.
 
 Mark as a proposal whatever the approver did not approve. Each fact lives in one place, and product context and roadmap fit on one page each.
 
-Show a one-screen summary: direction, MVP, main decisions, first three blocks and what is still open. **Stop until the approver approves it.** Then remove the proposal marks from what was approved and commit. The next step, in the state file and in your answer, is `/waystone:setup` if the project has no `.claude/waystone.md`, or `/waystone:brainstorm` for B1 if it has. If you are on a separate branch, explain how it reaches the base branch, since blocks start from there. Suggest `/clear`.
+Show a one-screen summary: direction, MVP, main decisions, first three blocks and what is still open. **Stop until the approver approves it.** Then remove the proposal marks from what was approved and commit. The next step, in the state file and in your answer, is `/waystone:setup` if the project has no `.waystone/config.md`, or `/waystone:brainstorm` for B1 if it has. If you are on a separate branch, explain how it reaches the base branch, since blocks start from there. Suggest `/clear`.
