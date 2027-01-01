@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.png" alt="Waystone: desenvolvimento guiado por spec, com pouca bagagem"></p>
+<p align="center"><img src="assets/banner.png" alt="Waystone: desenvolvimento spec-driven, com pouca bagagem"></p>
 
 <p align="center">
   <a href="https://code.claude.com/docs/en/plugins"><img alt="Plugin do Claude Code" src="https://img.shields.io/badge/Claude_Code-plugin-1fa0a0?style=flat-square"></a>
@@ -7,7 +7,7 @@
 
 <p align="center"><a href="README.md">English</a> | Português</p>
 
-**A alternativa leve e flexível aos frameworks tradicionais de desenvolvimento guiado por specs (SDD).**
+**A alternativa leve e flexível aos frameworks tradicionais de desenvolvimento spec-driven (SDD).**
 
 O Waystone é para engenheiros de software, sozinhos ou em times pequenos, que querem construir um MVP ou escalar um projeto pequeno com o Claude Code. Você fica com o que faz o SDD funcionar, que é combinar o que será feito antes de existir código, sem a pilha de documentos e os papéis fixos que costumam vir junto.
 
