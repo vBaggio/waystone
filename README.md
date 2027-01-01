@@ -7,16 +7,18 @@
 
 <p align="center">English | <a href="README.pt-BR.md">Português</a></p>
 
-**Your agent writes code fast. Waystone keeps it on the path you chose.**
+**The lightweight, flexible alternative to traditional spec-driven development (SDD) frameworks.**
 
-Waystone is a lightweight, spec-driven workflow for Claude Code. You agree on a one-page spec, agents build it with tests, a separate agent reviews it, and you approve the result. It is made for software engineers building their own products, alone or in a small team, from the first MVP through the growth that follows.
+Waystone is for software engineers, solo or in small teams, who want to build an MVP or scale a small project with Claude Code. You get what makes SDD work, which is agreeing on what to build before the code exists, without the pile of documents and fixed roles that usually comes with it.
+
+You approve a one-page spec, agents build it with tests, a separate agent reviews it, and you validate the result. The stack, the conventions and how much the agent decides alone are up to you.
 
 ```text
-→ one page, not a pile of documents
-→ memory in the repo, not in the chat
-→ review where mistakes cost the most
-→ your stack, your conventions, your rules
-→ you approve what gets built and what ships
+→ light: one page per spec, up to five tasks
+→ flexible: your stack, your conventions, your review rules
+→ persistent: decisions and progress live in the repo
+→ proportional: extra review only where mistakes cost the most
+→ yours: you approve what gets built and what ships
 ```
 
 ## Why Waystone?
