@@ -24,6 +24,7 @@ The code architecture (step 4 of the skill) and the review lenses (item 6 of ste
 | Reviewers | `one` |
 | Closing a feature does | push, pull request and merge with CI green |
 | Branches | `f<n>-<name>` for a feature, `fix/<name>` for a small fix, always from the remote base branch |
+| Share drafts | `no` |
 | Docs folder | `docs/`, unless it is already used for something else, such as a published site |
 | Commands | the ones found in the repo |
 | Code architecture | recommended for the project, with rigor `guided` unless the project or the user points to another. A rule a machine can check becomes lint or a test |

@@ -45,8 +45,11 @@ Up to how many implementers work at the same time, on tasks that do not depend o
 - **Protected branches:** `main`
 - **Feature branch:** `f<n>-<name>`; small fix: `fix/<name>`
 - **Closing a feature does:** <push | push and pull request | push, pull request and merge with CI green>
+- **Share drafts:** <no | yes>
 
 In copilot mode this happens when the approver closes the feature. In autonomous mode it happens without asking.
+
+With **Share drafts** `yes`, a feature's branch is pushed from its draft on, so others see who is working on it. It never opens a pull request or merges.
 
 ## Docs
 

@@ -16,7 +16,7 @@ Goal: agree on where the project is going and what comes first, with enough deta
 - If the folder is not a Git repo, offer to run `git init`.
 - In a new repo with no code, work on the current branch. Otherwise, run `git fetch` and create `docs/kickoff` from the base branch with `--no-track`.
 
-**Record as you go.** Write each decision to its file when it is made, and commit when you pause. Keep the state file, `.waystone/state.md` (up to 10 lines), pointing to this work, with `/waystone:kickoff` as the next step. If it already points here, read what was recorded and continue from there.
+**Record as you go.** Write each decision to its file when it is made, and commit when you pause. Until the approver approves the result, `docs/product.md` carries the line `**Status:** kickoff in progress` under its title. If the branch is `docs/kickoff` or that line is there, read what was recorded and continue from there. If `.waystone/state.md` exists, the project is from before version 0.6: keep it up to date, as its header says, until `/waystone:setup` migrates it.
 
 **The approver decides, in any mode.** You ask, research and recommend. Talk in short rounds: a few questions at a time, each with your recommendation. What you can find in the repo, in documents the user gave you or in public documentation, find out instead of asking.
 
@@ -93,6 +93,6 @@ Add what must be proven or obtained outside the code, and before which feature.
 
 Mark as a proposal whatever the approver did not approve. Each fact lives in one place, and product context and roadmap fit on one page each.
 
-Show a one-screen summary: direction, MVP, main decisions, first three features and what is still open. **Stop until the approver approves it.** Then remove the proposal marks from what was approved. What was not approved goes to Open, so no proposal is left in the middle of decisions. Commit.
+Show a one-screen summary: direction, MVP, main decisions, first three features and what is still open. **Stop until the approver approves it.** Then remove the proposal marks and the kickoff status line from what was approved. What was not approved goes to Open, so no proposal is left in the middle of decisions. Commit.
 
-If `/waystone:setup` called this skill, go back to it in the same conversation and continue: it checks everything at the end. Otherwise, if `.waystone/config.md` exists, follow `../setup/guides/readiness.md` for the direction now. The next step, in the state file and in your answer, is `/waystone:setup` if the project has no `.waystone/config.md`, or `/waystone:brainstorm` for the next feature if it has. If you are on a separate branch, explain how it reaches the base branch, since features start from there. Suggest starting a new session.
+If `/waystone:setup` called this skill, go back to it in the same conversation and continue: it checks everything at the end. Otherwise, if `.waystone/config.md` exists, follow `../setup/guides/readiness.md` for the direction now. The next step, in your answer, is `/waystone:setup` if the project has no `.waystone/config.md`, or `/waystone:brainstorm` for the next feature if it has. If you are on a separate branch, explain how it reaches the base branch, since features start from there. Suggest starting a new session.

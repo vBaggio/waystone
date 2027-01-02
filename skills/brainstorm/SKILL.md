@@ -17,12 +17,14 @@ Read `.waystone/config.md` first: it has the approver, language, docs folder and
 
 Questions follow `../setup/guides/asking.md`.
 
-A new session erases the conversation, but not the feature's draft. If the state file points to a draft of this feature, switch to its branch, read it and continue from there.
+A new session erases the conversation, but not the feature's draft. After a `git fetch`, if a feature branch, local or remote, already has a draft of this feature, switch to it, read it and continue from there. If its Owner is someone else, say so and ask before switching.
+
+If `.waystone/state.md` exists, the project is from before version 0.6: keep it up to date, as its header says, until `/waystone:setup` migrates it.
 
 1. Read only what touches the subject: `docs/product.md`, this feature in `docs/roadmap.md`, the subject's file in `docs/topics/`, and this feature's part of `docs/debts.md`. A closed decision is not reopened without a new reason. The index in `docs/decisions.md` says where each subject was decided. From a related earlier feature, read only the Result, and its Decisions if you will change what it did.
 2. Talk: a few questions at a time, each with your recommendation. Whatever the code or the docs can answer, find out instead of asking.
 3. Question the size: does this solve the user's problem? Does it have to be in this feature?
 4. Record each decision right away: for this feature only, in the draft; for a subject with more features ahead, in `docs/topics/`; for the whole project, in `docs/decisions.md`.
 
-   **Draft:** create it at the first decision or scope choice. Run `git fetch`, create the feature's branch from the base branch with `--no-track`, and the feature's file, `docs/features/f<n>-<name>.md`, with `**Status:** draft`, Goal, Out, Open (what is still undecided) and Decisions. The feature's number is the one in the roadmap, if it is there; otherwise, the next after the highest among the roadmap, the feature files and the branches. In `.waystone/state.md`, point to the draft, with `/waystone:brainstorm` as the next step. Update the draft after each answer. Commit it when you pause and before switching branch or worktree, because without a commit it is invisible elsewhere.
-5. Close with a short summary: what is in, what is out and the risks. Once the approver agrees, record it in the draft, change the next step in the state file to `/waystone:spec`, commit, and continue to `/waystone:spec`.
+   **Draft:** create it at the first decision or scope choice. Run `git fetch`, create the feature's branch from the base branch with `--no-track`, and the feature's file, `docs/features/f<n>-<name>.md`, with `**Status:** draft`, `**Owner:**` (the name in `git config user.name`, never the email), Goal, Out, Open (what is still undecided) and Decisions. The feature's number is the one in the roadmap, if it is there; otherwise, the next after the highest among the roadmap, the feature files and the branches, local and remote. Update the draft after each answer. Commit it when you pause and before switching branch or worktree, because without a commit it is invisible elsewhere. With **Share drafts** `yes` in the config, commit as soon as the draft exists and push the branch after each commit.
+5. Close with a short summary: what is in, what is out and the risks. Once the approver agrees, record it in the draft, change its status to `scoped`, commit, and continue to `/waystone:spec`.
