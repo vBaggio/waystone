@@ -2,6 +2,11 @@
 
 Read by the Waystone skills, agents and push guard. Change it with `/waystone:setup <topic>`. Antigravity lists the same commands and agents without the `waystone:` prefix.
 
+## Readiness
+
+- **Setup:** <checked on <date> | accepted with gaps by <approver> on <date>>
+- **Direction:** <checked on <date> | accepted with gaps by <approver> on <date> | skipped by <approver> on <date>>
+
 ## People and language
 
 - **Approver:** <name>
@@ -13,6 +18,15 @@ Read by the Waystone skills, agents and push guard. Change it with `/waystone:se
 
 - **Default:** <copilot | autonomous>
 - **Reserved to the approver in any mode:** new technology or library, product scope, visual direction
+- **Parallel agents:** <1 to 5, standard 3>
+
+Up to how many implementers work at the same time, on tasks that do not depend on each other.
+
+## Code rules
+
+- **Rigor:** <strict | guided | free>
+
+`strict`: any rule in `docs/rules/` blocks a review. `guided`: only the structure does (folders, layers, dependencies). `free`: no architecture rule does.
 
 ## Sensitive areas
 
@@ -32,18 +46,13 @@ Read by the Waystone skills, agents and push guard. Change it with `/waystone:se
 - **Block branch:** `b<n>-<name>`; small fix: `fix/<name>`
 - **"You can close it" authorizes:** <push | push and pull request | push, pull request and merge with CI green>
 
-## Paths
+## Docs
 
-- **Rules:** `.waystone/rules/`
-- **State:** `docs/state.md`
-- **Decisions:** `docs/decisions.md`
-- **Debts:** `docs/debts.md`
-- **Topics:** `docs/topics/`
-- **Blocks:** `docs/blocks/`
-- **Roadmap:** <path, or none>
-- **Product context:** <path, or none>
+- **Folder:** `docs/`
+
+The names inside it are fixed, so every skill and agent finds them: `product.md`, `roadmap.md`, `decisions.md`, `debts.md`, `rules/`, `topics/` and `blocks/`. A file can be a pointer to a doc the project already had.
 
 ## Lenses
 
-- **Core:** behavior, bugs, security, code
+- **Core:** behavior, bugs, security, architecture, code
 - **Extra:** <name, file in `.waystone/lenses/` and when it applies, or none>

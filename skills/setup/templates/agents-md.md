@@ -2,7 +2,7 @@
 
 <One sentence: what it is and for whom.>
 
-Where the project is now: @<state file>. Read it at the start, unless its content is already here.
+Where the project is now: @.waystone/state.md. Read it at the start, unless its content is already here.
 
 ## How to work here
 
@@ -23,10 +23,11 @@ Where the project is now: @<state file>. Read it at the start, unless its conten
 
 Read only what the task needs. Each fact lives in one place. Do not update docs the task did not change.
 
-- Before changing <area>: `.waystone/rules/<area>.md`.
-- Decision for one block: its spec. For a subject with more blocks ahead: topics. For the whole project: decisions.
+- Before changing <area>: `docs/rules/<area>.md`.
+- `.waystone/` is how the agents work. `docs/` is the project.
+- Decision for one block: its spec. For a subject with more blocks ahead: `docs/topics/`. For the whole project: `docs/decisions.md`. Still undecided: Open, in `docs/decisions.md`.
 - Task done: only the mark in the spec, in the same commit as the code.
-- Block opened or closed: the state file.
+- Block opened or closed: `.waystone/state.md`.
 
 ## Always
 

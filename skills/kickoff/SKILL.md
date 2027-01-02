@@ -11,11 +11,12 @@ Goal: agree on where the project is going and what comes first, with enough deta
 **Where it fits.** The rules of a project depend on its scope and stack, so this comes before the rest of the setup. `/waystone:setup` calls it when the direction is missing or not good enough, and the user can also call it directly.
 
 **Before starting:**
-- If `.waystone/config.md` exists, follow its approver, language, paths and Git rules. If not, the approver is the user, the language is the one they are using, and the docs go to the default paths in step 6. Do not ask about the rest: the setup will.
+- Read `../setup/guides/asking.md`, from this skill's folder. It applies to every question here.
+- If `.waystone/config.md` exists, follow its approver, language, docs folder and Git rules. If not, the approver is the user, and the language is the one they are using. The files of step 6 are fixed; only the folder can be another one, if `docs/` already has another use. Do not ask about the rest: the setup will.
 - If the folder is not a Git repo, offer to run `git init`.
 - In a new repo with no code, work on the current branch. Otherwise, run `git fetch` and create `docs/kickoff` from the base branch with `--no-track`.
 
-**Record as you go.** Write each decision to its file when it is made, and commit when you pause. Keep a state file (default `docs/state.md`, up to 10 lines) that points to this work, with `/waystone:kickoff` as the next step. If it already points here, read what was recorded and continue from there.
+**Record as you go.** Write each decision to its file when it is made, and commit when you pause. Keep the state file, `.waystone/state.md` (up to 10 lines), pointing to this work, with `/waystone:kickoff` as the next step. If it already points here, read what was recorded and continue from there.
 
 **The approver decides, in any mode.** You ask, research and recommend. Talk in short rounds: a few questions at a time, each with your recommendation. What you can find in the repo, in documents the user gave you or in public documentation, find out instead of asking.
 
@@ -32,7 +33,7 @@ Steps 1 to 5 then cover only what is not good. Propose a text from what exists, 
 
 **Where each doc goes.** Right after the table, ask what to do with the docs that are already good. The answer can be the same for all or different for each one:
 
-- **Keep as they are:** they stay where they are, and the config points to them. Recommend this when the team already uses them or the format works.
+- **Keep as they are:** they stay where they are, and the matching file of step 6 is one line that points to them. Recommend this when the team already uses them or the format works.
 - **Convert to the Waystone format:** the content goes to the files of step 6, so each fact has one place and the agents read less. Recommend this when the docs are long, mix subjects or repeat each other.
 
 For the docs that are not good, propose one by one: **consolidate**, saying which parts go to which file of step 6, or **retire**, when a doc is stale or fully covered elsewhere.
@@ -49,7 +50,7 @@ The smallest version that solves the problem for a real user from start to finis
 
 ## 3. Architecture
 
-Settle only what the first blocks need or what is expensive to change later: type of application, stack, main data model, module boundaries, how customers' data is separated, login, hosting and how it is tested. Leave the rest open, in writing, with the moment when it must be decided.
+Settle only what the first blocks need or what is expensive to change later: type of application, stack, main data model, module boundaries, how customers' data is separated, login, hosting and how it is tested. Leave the rest open, in writing, with the block it must be decided before. The structure of the code, meaning layers, folders and names, is settled by the setup: here, only write down what the approver already said about it.
 
 Weigh what the approver already knows well: the best stack for a small team is often the one they can debug alone. Check current versions and limits in the official documentation, not from memory.
 
@@ -64,7 +65,18 @@ Use it for decisions that are expensive to undo and have more than one reasonabl
 
 ## 5. Roadmap
 
-Blocks in order, numbered from B1, grouped in stages. Each stage ends with something a user can do. Put early whatever could sink the project, such as an integration nobody has tried. Detail only the next three blocks: what is in, what is out and the biggest risk. The others get one line, because they will change.
+Blocks in order, numbered from B1, grouped in stages. Each stage ends with something a user can do. Put early whatever could sink the project, such as an integration nobody has tried. The next three blocks follow this format, and the others get one line, because they will change:
+
+```markdown
+### B<n>: <Block>
+- **In:** <what it delivers>
+- **Out:** <what looks like part of it and is not>
+- **Depends on:** <blocks, accounts, data, or nothing>
+- **Done when:** <what a user can do, or what can be seen working>
+- **Biggest risk:** <one line>
+```
+
+Every item is in a block, out of the MVP, or in Open with a deadline. "Maybe" and "if there is time" are not places: ask.
 
 Add what must be proven or obtained outside the code, and before which block.
 
@@ -72,12 +84,15 @@ Add what must be proven or obtained outside the code, and before which block.
 
 | What | Where |
 | --- | --- |
-| Direction, rules and MVP scope | product context file (default `docs/product.md`) |
-| Architecture and decisions for the whole project, with the reason and the alternative rejected | decisions (default `docs/decisions.md`) |
-| Decisions about one subject with blocks ahead | topics (default `docs/topics/`) |
-| Stages and blocks | roadmap file (default `docs/roadmap.md`) |
-| Folder structure, naming, commands and sensitive areas | decisions, under "For the setup" |
+| Direction, rules and MVP scope | `docs/product.md` |
+| Architecture and decisions for the whole project, with the reason and the alternative rejected | `docs/decisions.md` |
+| Decisions about one subject with blocks ahead | `docs/topics/` |
+| Stages and blocks | `docs/roadmap.md` |
+| What is not decided yet, with the leaning and the block it must be decided before | `docs/decisions.md`, under Open |
+| Folder structure, naming, commands and sensitive areas | `docs/decisions.md`, under "For the setup" |
 
 Mark as a proposal whatever the approver did not approve. Each fact lives in one place, and product context and roadmap fit on one page each.
 
-Show a one-screen summary: direction, MVP, main decisions, first three blocks and what is still open. **Stop until the approver approves it.** Then remove the proposal marks from what was approved and commit. If `/waystone:setup` called this skill, go back to it in the same conversation and continue. Otherwise the next step, in the state file and in your answer, is `/waystone:setup` if the project has no `.waystone/config.md`, or `/waystone:brainstorm` for the next block if it has. If you are on a separate branch, explain how it reaches the base branch, since blocks start from there. Suggest starting a new session.
+Show a one-screen summary: direction, MVP, main decisions, first three blocks and what is still open. **Stop until the approver approves it.** Then remove the proposal marks from what was approved. What was not approved goes to Open, so no proposal is left in the middle of decisions. Commit.
+
+If `/waystone:setup` called this skill, go back to it in the same conversation and continue: it checks everything at the end. Otherwise, if `.waystone/config.md` exists, follow `../setup/guides/readiness.md` for the direction now. The next step, in the state file and in your answer, is `/waystone:setup` if the project has no `.waystone/config.md`, or `/waystone:brainstorm` for the next block if it has. If you are on a separate branch, explain how it reaches the base branch, since blocks start from there. Suggest starting a new session.
