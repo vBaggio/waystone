@@ -13,7 +13,7 @@ The paths `templates/`, `guides/`, `lenses/` and `presets/` below are inside thi
 
 **With a topic in the arguments and an existing `.waystone/config.md`:** change only that topic, following the matching steps below, and check it yourself at the end.
 
-**With no topic and an existing `.waystone/config.md`:** keep what is settled and cover only what is missing. If the config has a `## Paths` section or a **Block branch** field, offer the migration in step 6.
+**With no topic and an existing `.waystone/config.md`:** keep what is settled and cover only what is missing. If the config has a `## Paths` section or a **Block branch** field, or `.waystone/state.md` exists, offer the migration in step 6.
 
 ## 1. Look before asking
 
@@ -64,8 +64,9 @@ Ask only what the repo cannot tell you. Use the question tool if there is one, a
    - **The user can add** any other, and **remove** what they do not want: architecture, code, `react` and `ui` can go. Behavior, bugs and security stay, because closing a feature depends on them. In the custom path, say that architecture and code can have a reviewer of their own (`split`), which may find more details there and spends more tokens.
 
    A new lens is a short file with what to look for, how to check it and what not to ask for. Show it before writing.
-7. **Closing:** what closing a feature does: push only, push and pull request, or also the merge with CI green. Say that in copilot mode it waits for the user to close the feature, and that in autonomous mode it happens without asking, including the merge if it is in.
-8. **Docs folder:** `docs/`, unless it already has another use.
+7. **Names:** how features are told apart and how branches are named. Waystone's numbers (`f1-login`), the code from a project management tool such as Jira (`PROJ-123-login`), or a pattern of the user's own with `{id}` and `{name}` (`feature/PROJ-123-login`). Propose what the branches and commits of the repo already use. In the standard path, ask only if they show ticket codes or a pattern, or the user mentions a tool. Changing it later keeps the names of the features that already exist.
+8. **Closing:** what closing a feature does: push only, push and pull request, or also the merge with CI green. Say that in copilot mode it waits for the user to close the feature, and that in autonomous mode it happens without asking, including the merge if it is in. When more than one person works in the repo, also ask about **Share drafts**: pushing each feature's branch from the draft on, so the others see who has what. The standard is `no`.
+9. **Docs folder:** `docs/`, unless it already has another use.
 
 **Not configurable, in either path.** If asked, explain that these are what makes the workflow hold:
 - The user approves the spec. In copilot mode they also close the feature, after validating it or only reading the overview.
@@ -77,7 +78,7 @@ Ask only what the repo cannot tell you. Use the question tool if there is one, a
 
 The places are fixed, so that no skill or agent has to look for them. The test: if Waystone were removed tomorrow, would this still matter? If yes, it belongs to the project.
 
-- **`.waystone/`, how the agents work:** `config.md`, `state.md`, `lenses/`.
+- **`.waystone/`, how the agents work:** `config.md`, `lenses/`.
 - **`docs/`, the project:** `product.md`, `roadmap.md`, `decisions.md`, `debts.md`, `rules/`, `topics/`, `features/`.
 
 **Docs that already exist.** For each one that plays a role above, if the kickoff did not ask yet, ask once:
@@ -86,9 +87,11 @@ The places are fixed, so that no skill or agent has to look for them. The test: 
 
 Either way each subject ends in one place. Do not leave half a doc moved. Docs made for users or other teams, such as the README, are left alone.
 
-**Migration from before version 0.4.** With no feature in progress, propose: `.waystone/rules/` to `docs/rules/`, `docs/state.md` to `.waystone/state.md`, other paths of the old `## Paths` to the fixed ones by the choice above, the config rewritten from the template with the same values, and the references in `AGENTS.md`. Use `git mv`, in a commit of its own. With a feature in progress, close it first.
+**Migration from before version 0.4.** With no feature in progress, propose: `.waystone/rules/` to `docs/rules/`, `docs/state.md` removed as in the migration from before 0.6, other paths of the old `## Paths` to the fixed ones by the choice above, the config rewritten from the template with the same values, and the references in `AGENTS.md`. Use `git mv`, in a commit of its own. With a feature in progress, close it first.
 
 **Migration from before version 0.5,** when a feature was called a block. With none in progress, propose, also in a commit of its own: `docs/blocks/` to `docs/features/`, its files from `b<n>-<name>.md` to `f<n>-<name>.md`, the same numbers in the roadmap, and the links to them. In the config, **Block branch** becomes **Feature branch**, and `"You can close it" authorizes` becomes **Closing a feature does**, after you ask if it also counts in autonomous mode, without asking each time. Old branches and commits keep their names.
+
+**Migration from before version 0.6,** when the state file recorded where the work was. With no feature in progress in any branch, local or remote, propose, in a commit of its own: remove `.waystone/state.md` (or `docs/state.md`), replace the line that imports it and the line about updating it in `AGENTS.md` with what `templates/agents-md.md` has now, and add **Share drafts** to the config. Before removing the file, show what it says that Git and the feature files do not, and move it where it belongs. Everyone who works in the repo has to update the plugin, because an older version creates the file again.
 
 ## 7. Show, then write
 
@@ -99,11 +102,11 @@ Write `.waystone/config.md` first, then the rules, and `AGENTS.md` last, so it n
 | File | From | Content |
 | --- | --- | --- |
 | `.waystone/config.md` | `templates/config.md` | readiness, people, mode, rigor, sensitive areas, commands, Git, docs folder, lenses |
-| `AGENTS.md` | `templates/agents-md.md` | short section, pointing to the state and to each rules file, with when to read it |
+| `AGENTS.md` | `templates/agents-md.md` | short section: how to find where the work is, and each rules file, with when to read it |
 | `CLAUDE.md` | new, or one line added | the line `@AGENTS.md` |
 | `docs/rules/<area>.md` | `templates/rules.md` | the approved architecture, one file per area |
 | `.waystone/lenses/<name>.md` | `lenses/` or new | adapted to the project, with what does not apply removed |
-| `.waystone/state.md`, `docs/decisions.md`, `docs/debts.md` | `templates/` | in the docs language |
+| `docs/decisions.md`, `docs/debts.md` | `templates/` | in the docs language |
 
 Keep the field labels of `.waystone/config.md` in English, because the skills and the push guard look for them. Values can be in any language. Headings in the other docs follow the docs language.
 

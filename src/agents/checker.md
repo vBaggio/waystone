@@ -23,8 +23,8 @@ Start from `.waystone/config.md`. `docs/` below is the docs folder set there. A 
 2. The commands exist in the project (scripts, build files). In a project with no code yet, they are listed as open.
 3. Sensitive areas are concrete, and the rules that must never break are in `AGENTS.md`.
 4. Rigor is set. Unless it is `free`, each area with code, or planned for the first features, has a file in `docs/rules/` that settles the folder tree, who can depend on whom, names, where business rules, data access and errors live, and tests. Each rule is concrete enough to point at a line that breaks it.
-5. `AGENTS.md` points to the state file and to each rules file, `CLAUDE.md` imports it, and every path mentioned exists.
-6. The fixed files exist: `.waystone/state.md`, `docs/decisions.md`, `docs/debts.md`. A subject lives in one place only. A `## Paths` section in the config, `.waystone/rules/` or `docs/state.md` is the layout from before version 0.4, still to be migrated.
+5. `AGENTS.md` says how to find where the work is and points to each rules file, `CLAUDE.md` imports it, and every path mentioned exists.
+6. The fixed files exist: `docs/decisions.md`, `docs/debts.md`. A subject lives in one place only. A `## Paths` section in the config, `.waystone/rules/` or `docs/state.md` is the layout from before version 0.4, and a `.waystone/state.md` is from before version 0.6: both still to be migrated.
 
 ## Direction
 

@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "waystone",
   "displayName": "Waystone",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Lightweight, flexible spec-driven development for solo engineers and small teams: small features, memory in the repo and review based on risk.",
   "logo": "assets/icon.png",
   "suggestedPrompts": [

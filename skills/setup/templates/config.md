@@ -43,10 +43,16 @@ Up to how many implementers work at the same time, on tasks that do not depend o
 
 - **Base branch:** `origin/main`
 - **Protected branches:** `main`
-- **Feature branch:** `f<n>-<name>`; small fix: `fix/<name>`
+- **Feature id:** <number | ticket code from the tool, such as Jira>
+- **Feature branch:** `{id}-{name}`; small fix: `fix/{name}`
 - **Closing a feature does:** <push | push and pull request | push, pull request and merge with CI green>
+- **Share drafts:** <no | yes>
 
 In copilot mode this happens when the approver closes the feature. In autonomous mode it happens without asking.
+
+In **Feature branch**, `{id}` is the feature's id and `{name}` a short name, as in `feature/{id}-{name}`. The feature's file is always `docs/features/{id}-{name}.md`. With `number`, the id is `f1`, `f2` and so on, following the roadmap. With a ticket code, it is the code as the tool writes it, such as `PROJ-123`, and it also goes in commit messages and the pull request title.
+
+With **Share drafts** `yes`, a feature's branch is pushed from its draft on, so others see who is working on it. It never opens a pull request or merges.
 
 ## Docs
 

@@ -9,7 +9,9 @@ Read `.waystone/config.md` first. If it does not exist, ask the user to run `/wa
 
 1. Use the branch and the draft from the brainstorm. With no draft, create the branch and the file by the rules in step 4 of `/waystone:brainstorm`.
 2. Rewrite the feature's file using the template below, without losing what the draft recorded. Nothing stays open: ask what is missing. It fits on one page.
-3. Update `.waystone/state.md`, show the spec and **stop until the approver approves it, in any mode**. Once approved, change the status, commit and suggest a new session for `/waystone:implement`: the spec and the state are enough to continue.
+3. Change the status to `waiting for approval`, commit, show the spec and **stop until the approver approves it, in any mode**. Once approved, change the status, commit and suggest a new session for `/waystone:implement`: the spec is enough to continue.
+
+If `.waystone/state.md` exists, the project is from before version 0.6: keep it up to date, as its header says, until `/waystone:setup` migrates it.
 
 Rules:
 - Every criterion says how it is proven. Without proof, it is not a criterion.
@@ -27,9 +29,11 @@ Rules:
 Write it in the docs language.
 
 ```markdown
-# F<n>: <Feature>
+# <F<n> or ticket code>: <Feature>
 
-**Status:** draft | waiting for approval | approved on <date> | done on <date>
+**Status:** draft | scoped | waiting for approval | approved on <date> | done on <date>
+**Owner:** <name in Git>
+**Roadmap:** F<n>, only when the title has a ticket code and the feature is in the roadmap
 **Mode:** copilot | autonomous
 **Review focus:** none | <what this feature needs looked at with more attention, or an extra lens>
 

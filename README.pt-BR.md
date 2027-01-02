@@ -126,6 +126,14 @@ Cada feature tem um arquivo só. Ele começa como rascunho, vira a spec e termin
 
 Correções pequenas não precisam de spec. Peça a correção, e o agente cria uma branch, corrige, testa, passa por um review e pede a sua aprovação.
 
+### Trabalhando em equipe
+
+Nenhum arquivo registra onde o trabalho está. O agente lê isso da branch e do status no arquivo da feature, então duas pessoas em duas features não sobrescrevem uma à outra. Cada arquivo diz quem é o responsável, e você pode perguntar ao agente quais features estão abertas e com quem. Os outros só veem uma feature depois do push da branch: ative **Share drafts** no setup para enviá-la desde o rascunho.
+
+### Nomes de branches
+
+As features são numeradas como `f1`, `f2` e assim por diante, como na branch `f1-login`. Se você usa o Jira ou outra ferramenta, escolha no setup o código da tarefa, como em `PROJ-123-login`, ou defina um padrão próprio, como `feature/{id}-{name}`. O agente pede o código ao abrir uma feature e o coloca nos commits e pull requests. Ele não se conecta à ferramenta.
+
 ## Comandos
 
 ### `/waystone:setup`
@@ -134,7 +142,7 @@ Lê o projeto, pergunta o que não encontrou e grava a configuração, depois qu
 
 No final, um agente separado procura o que ficou sem definição, e você resolve na hora ou deixa em aberto com um prazo.
 
-Use `/waystone:setup custom` para passar por todas as opções, ou diga o que quer mudar, como em `/waystone:setup adicione uma lente de acessibilidade`. Se o projeto usa uma versão anterior à 0.5, rode o setup de novo para migrar os arquivos.
+Use `/waystone:setup custom` para passar por todas as opções, ou diga o que quer mudar, como em `/waystone:setup adicione uma lente de acessibilidade`. Se o projeto usa uma versão anterior à 0.6, rode o setup de novo para migrar os arquivos.
 
 ### `/waystone:kickoff`
 
@@ -181,7 +189,6 @@ No setup, você também escolhe o rigor, que é o quanto o review cobra da arqui
 ```text
 .waystone/         como os agentes trabalham
   config.md        modo, rigor, áreas sensíveis, comandos e regras de Git
-  state.md         onde o trabalho está agora
   lenses/          lentes extras de review
 docs/              o que é do projeto
   product.md       para quem é e o que entra no MVP

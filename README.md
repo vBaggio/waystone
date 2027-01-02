@@ -126,6 +126,14 @@ Each feature has a single file. It starts as a draft, becomes the spec and ends 
 
 Small fixes do not need a spec. Ask for the fix, and the agent creates a branch, fixes it, tests it, gets it reviewed and asks for your approval.
 
+### Working with others
+
+No file records where the work is. The agent reads it from the branch and the status in the feature's file, so two people on two features do not overwrite each other. Each file names its owner, and you can ask the agent which features are open and who has them. Others only see a feature after its branch is pushed: turn on **Share drafts** in the setup to push it from the draft on.
+
+### Branch names
+
+Features are numbered `f1`, `f2` and so on, as in the branch `f1-login`. If you use Jira or another tool, choose its ticket code in the setup, as in `PROJ-123-login`, or set a pattern of your own, such as `feature/{id}-{name}`. The agent asks for the code when it opens a feature, and puts it in commits and pull requests. It does not connect to the tool.
+
 ## Commands
 
 ### `/waystone:setup`
@@ -134,7 +142,7 @@ Reads the project, asks about what it could not find and writes the config, afte
 
 At the end, a separate agent looks for anything left undefined, and you settle it right away or leave it open with a deadline.
 
-Use `/waystone:setup custom` to go through every option, or say what you want to change, as in `/waystone:setup add an accessibility lens`. If your project was set up before version 0.5, run the setup again to migrate the files.
+Use `/waystone:setup custom` to go through every option, or say what you want to change, as in `/waystone:setup add an accessibility lens`. If your project was set up before version 0.6, run the setup again to migrate the files.
 
 ### `/waystone:kickoff`
 
@@ -181,7 +189,6 @@ In the setup you also choose the rigor, which is how much the review enforces th
 ```text
 .waystone/         how the agents work
   config.md        mode, rigor, sensitive areas, commands and Git rules
-  state.md         where the work is now
   lenses/          extra review lenses
 docs/              what belongs to the project
   product.md       who it is for and what goes into the MVP
