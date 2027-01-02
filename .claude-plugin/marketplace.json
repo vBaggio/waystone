@@ -6,7 +6,7 @@
     {
       "name": "waystone",
       "source": "./",
-      "description": "Lightweight spec-driven development for Claude Code: small blocks, memory in the repo and review based on risk."
+      "description": "Lightweight spec-driven development for Claude Code: small features, memory in the repo and review based on risk."
     }
   ]
 }

@@ -15,19 +15,19 @@ Example:
 
 > When something comes up that the spec did not settle, what should the agent do?
 > - **Stop and ask me (copilot, recommended):** the project is new, so its patterns are still being set.
-> - **Decide and write it down (autonomous):** it also closes the block by itself, and you see the choices in the overview.
+> - **Decide and write it down (autonomous):** it also closes the feature by itself, and you see the choices in the overview.
 >
-> Either way you approve the spec first. You can change it for each block.
+> Either way you approve the spec first. You can change it for each feature.
 
 What the words mean:
 
 | Word | Meaning |
 | --- | --- |
-| Block | a piece of work with its own branch, a one-page spec and a review at the end |
-| Mode | what the agent does with a decision the spec did not settle: stop and ask (copilot), or decide, write it down and close the block without asking (autonomous) |
+| Feature | a piece of work with its own branch, a one-page spec and up to five tasks. A technical improvement counts too, and a large one is split. It is not the same as a feature folder in the code |
+| Mode | what the agent does with a decision the spec did not settle: stop and ask (copilot), or decide, write it down and close the feature without asking (autonomous) |
 | Rigor | how much of the approved code architecture the review enforces: any rule (strict), only folders, layers and dependencies (guided), or none (free) |
 | Sensitive area | where a mistake costs the most, so each task there gets one more review |
 | Lens | a point of view the reviewer checks the code from, such as security or architecture |
 | Pattern task | the first of its kind, such as the first module, which the rest of the code will copy |
 | Council | two or three agents that give separate opinions on a decision that is expensive to undo |
-| Readiness | the record that the setup and the direction were checked, so this is not repeated at every block |
+| Readiness | the record that the setup and the direction were checked, so this is not repeated at every feature |

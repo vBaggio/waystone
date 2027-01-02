@@ -1,12 +1,12 @@
 ---
 name: kickoff
-description: Settles the direction of a project before its first Waystone block, which means who it is for, the MVP scope, the architecture and a short roadmap, with a council of independent advisors for decisions that are expensive to undo. In a project that already has docs, reviews and consolidates them. Use at the start of a project, when its docs are not enough to guide the work, or when its direction changes.
+description: Settles the direction of a project before its first Waystone feature, which means who it is for, the MVP scope, the architecture and a short roadmap, with a council of independent advisors for decisions that are expensive to undo. In a project that already has docs, reviews and consolidates them. Use at the start of a project, when its docs are not enough to guide the work, or when its direction changes.
 argument-hint: "[what you want to build]"
 metadata:
   internal: true
 ---
 
-Goal: agree on where the project is going and what comes first, with enough detail to open the first block. No code here. The starting point is what the user wrote with the command.
+Goal: agree on where the project is going and what comes first, with enough detail to open the first feature. No code here. The starting point is what the user wrote with the command.
 
 **Where it fits.** The rules of a project depend on its scope and stack, so this comes before the rest of the setup. `/waystone:setup` calls it when the direction is missing or not good enough, and the user can also call it directly.
 
@@ -50,7 +50,7 @@ The smallest version that solves the problem for a real user from start to finis
 
 ## 3. Architecture
 
-Settle only what the first blocks need or what is expensive to change later: type of application, stack, main data model, module boundaries, how customers' data is separated, login, hosting and how it is tested. Leave the rest open, in writing, with the block it must be decided before. The structure of the code, meaning layers, folders and names, is settled by the setup: here, only write down what the approver already said about it.
+Settle only what the first features need or what is expensive to change later: type of application, stack, main data model, module boundaries, how customers' data is separated, login, hosting and how it is tested. Leave the rest open, in writing, with the feature it must be decided before. The structure of the code, meaning layers, folders and names, is settled by the setup: here, only write down what the approver already said about it.
 
 Weigh what the approver already knows well: the best stack for a small team is often the one they can debug alone. Check current versions and limits in the official documentation, not from memory.
 
@@ -65,20 +65,20 @@ Use it for decisions that are expensive to undo and have more than one reasonabl
 
 ## 5. Roadmap
 
-Blocks in order, numbered from B1, grouped in stages. Each stage ends with something a user can do. Put early whatever could sink the project, such as an integration nobody has tried. The next three blocks follow this format, and the others get one line, because they will change:
+Features in order, numbered from F1, grouped in stages. Each stage ends with something a user can do. Put early whatever could sink the project, such as an integration nobody has tried. The next three features follow this format, and the others get one line, because they will change:
 
 ```markdown
-### B<n>: <Block>
+### F<n>: <Feature>
 - **In:** <what it delivers>
 - **Out:** <what looks like part of it and is not>
-- **Depends on:** <blocks, accounts, data, or nothing>
+- **Depends on:** <features, accounts, data, or nothing>
 - **Done when:** <what a user can do, or what can be seen working>
 - **Biggest risk:** <one line>
 ```
 
-Every item is in a block, out of the MVP, or in Open with a deadline. "Maybe" and "if there is time" are not places: ask.
+Every item is in a feature, out of the MVP, or in Open with a deadline. "Maybe" and "if there is time" are not places: ask.
 
-Add what must be proven or obtained outside the code, and before which block.
+Add what must be proven or obtained outside the code, and before which feature.
 
 ## 6. Close
 
@@ -86,13 +86,13 @@ Add what must be proven or obtained outside the code, and before which block.
 | --- | --- |
 | Direction, rules and MVP scope | `docs/product.md` |
 | Architecture and decisions for the whole project, with the reason and the alternative rejected | `docs/decisions.md` |
-| Decisions about one subject with blocks ahead | `docs/topics/` |
-| Stages and blocks | `docs/roadmap.md` |
-| What is not decided yet, with the leaning and the block it must be decided before | `docs/decisions.md`, under Open |
+| Decisions about one subject with features ahead | `docs/topics/` |
+| Stages and features | `docs/roadmap.md` |
+| What is not decided yet, with the leaning and the feature it must be decided before | `docs/decisions.md`, under Open |
 | Folder structure, naming, commands and sensitive areas | `docs/decisions.md`, under "For the setup" |
 
 Mark as a proposal whatever the approver did not approve. Each fact lives in one place, and product context and roadmap fit on one page each.
 
-Show a one-screen summary: direction, MVP, main decisions, first three blocks and what is still open. **Stop until the approver approves it.** Then remove the proposal marks from what was approved. What was not approved goes to Open, so no proposal is left in the middle of decisions. Commit.
+Show a one-screen summary: direction, MVP, main decisions, first three features and what is still open. **Stop until the approver approves it.** Then remove the proposal marks from what was approved. What was not approved goes to Open, so no proposal is left in the middle of decisions. Commit.
 
-If `/waystone:setup` called this skill, go back to it in the same conversation and continue: it checks everything at the end. Otherwise, if `.waystone/config.md` exists, follow `../setup/guides/readiness.md` for the direction now. The next step, in the state file and in your answer, is `/waystone:setup` if the project has no `.waystone/config.md`, or `/waystone:brainstorm` for the next block if it has. If you are on a separate branch, explain how it reaches the base branch, since blocks start from there. Suggest starting a new session.
+If `/waystone:setup` called this skill, go back to it in the same conversation and continue: it checks everything at the end. Otherwise, if `.waystone/config.md` exists, follow `../setup/guides/readiness.md` for the direction now. The next step, in the state file and in your answer, is `/waystone:setup` if the project has no `.waystone/config.md`, or `/waystone:brainstorm` for the next feature if it has. If you are on a separate branch, explain how it reaches the base branch, since features start from there. Suggest starting a new session.

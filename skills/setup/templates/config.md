@@ -43,16 +43,16 @@ Up to how many implementers work at the same time, on tasks that do not depend o
 
 - **Base branch:** `origin/main`
 - **Protected branches:** `main`
-- **Block branch:** `b<n>-<name>`; small fix: `fix/<name>`
-- **Closing a block does:** <push | push and pull request | push, pull request and merge with CI green>
+- **Feature branch:** `f<n>-<name>`; small fix: `fix/<name>`
+- **Closing a feature does:** <push | push and pull request | push, pull request and merge with CI green>
 
-In copilot mode this happens when the approver closes the block. In autonomous mode it happens without asking.
+In copilot mode this happens when the approver closes the feature. In autonomous mode it happens without asking.
 
 ## Docs
 
 - **Folder:** `docs/`
 
-The names inside it are fixed, so every skill and agent finds them: `product.md`, `roadmap.md`, `decisions.md`, `debts.md`, `rules/`, `topics/` and `blocks/`. A file can be a pointer to a doc the project already had.
+The names inside it are fixed, so every skill and agent finds them: `product.md`, `roadmap.md`, `decisions.md`, `debts.md`, `rules/`, `topics/` and `features/`. A file can be a pointer to a doc the project already had.
 
 ## Lenses
 
@@ -60,4 +60,4 @@ The names inside it are fixed, so every skill and agent finds them: `product.md`
 - **Reviewers:** <one | split>
 - **Extra:** <one per line: name, file in `.waystone/lenses/`, when it applies and, if it needs full attention, `own reviewer`; or none>
 
-`one`: a single reviewer does the final review of a block, with every lens except `ui`. `split`: architecture, code and extras get a second reviewer, which spends more tokens.
+`one`: a single reviewer does the final review of a feature, with every lens except `ui`. `split`: architecture, code and extras get a second reviewer, which spends more tokens.

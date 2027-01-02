@@ -17,17 +17,17 @@ The code architecture (step 4 of the skill) and the review lenses (item 6 of ste
 
 | Subject | Standard |
 | --- | --- |
-| Mode | copilot; autonomous per block, with `/waystone:implement autonomous` |
+| Mode | copilot; autonomous per feature, with `/waystone:implement autonomous` |
 | Parallel agents | 3, and up to 5 if the user wants |
 | Reserved to the approver | new technology or library, global state, product scope, visual direction |
 | Lenses | the five core ones; `react` if the project uses React; `ui` if it has screens |
 | Reviewers | `one` |
-| Closing a block does | push, pull request and merge with CI green |
-| Branches | `b<n>-<name>` for a block, `fix/<name>` for a small fix, always from the remote base branch |
+| Closing a feature does | push, pull request and merge with CI green |
+| Branches | `f<n>-<name>` for a feature, `fix/<name>` for a small fix, always from the remote base branch |
 | Docs folder | `docs/`, unless it is already used for something else, such as a published site |
 | Commands | the ones found in the repo |
 | Code architecture | recommended for the project, with rigor `guided` unless the project or the user points to another. A rule a machine can check becomes lint or a test |
-| Browser tests, if the project has them | the central paths, login and separation between customers, up to five new ones per block. Variations go in faster tests |
+| Browser tests, if the project has them | the central paths, login and separation between customers, up to five new ones per feature. Variations go in faster tests |
 | Pattern tasks | the first module and the first screen stop for approval, and their paths go to the rules file |
 
-If there is no CI, say that the merge has no automatic check and suggest creating it in the first block. Until then, run the full check right before the merge.
+If there is no CI, say that the merge has no automatic check and suggest creating it in the first feature. Until then, run the full check right before the merge.

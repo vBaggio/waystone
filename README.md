@@ -40,7 +40,7 @@ Open your tool in the project's folder, new or existing, and run the setup.
 /waystone:setup
 ```
 
-Get the result into your main branch, because blocks start from there. Then open the first one.
+Get the result into your main branch, because features start from there. Then open the first one.
 
 ```text
 /waystone:brainstorm <what you want to build>
@@ -103,7 +103,7 @@ You:      /waystone:implement
 
 Waystone: Both tasks are done and the tests pass. The review found a time zone
           bug, which I fixed. I tried the cancellation in the app and it works.
-          Nothing is left open. Can I close the block, or do you want to
+          Nothing is left open. Can I close the feature, or do you want to
           validate it first?
 
 You:      You can close it.
@@ -111,18 +111,18 @@ You:      You can close it.
 
 ## How it works
 
-`setup` runs once per project. After that, the work is divided into blocks, such as a screen or an integration. Each block has its own branch and goes through four steps:
+`setup` runs once per project. After that, the work is divided into features, such as a screen, an integration or a technical improvement. Each one has its own branch and a spec with up to five tasks, and goes through four steps:
 
 | Step | What the agent does | What you do |
 | --- | --- | --- |
 | 1. `brainstorm` | asks, researches and recommends | decide what is in and what is out |
 | 2. `spec` | writes the one-page spec | approve it or ask for changes |
 | 3. `implement` | writes the code and the tests | answer questions that come up |
-| 4. `review` | checks, fixes and shows what was done | close the block or validate it first |
+| 4. `review` | checks, fixes and shows what was done | close the feature or validate it first |
 
 This is copilot mode, the default. In autonomous mode, the agent does the last two steps without stopping and shows you everything at the end.
 
-Each block has a single file. It starts as a draft, becomes the spec and ends with a summary for whoever works on the next one.
+Each feature has a single file. It starts as a draft, becomes the spec and ends with a summary for whoever works on the next one.
 
 Small fixes do not need a spec. Ask for the fix, and the agent creates a branch, fixes it, tests it, gets it reviewed and asks for your approval.
 
@@ -134,17 +134,17 @@ Reads the project, asks about what it could not find and writes the config, afte
 
 At the end, a separate agent looks for anything left undefined, and you settle it right away or leave it open with a deadline.
 
-Use `/waystone:setup custom` to go through every option, or say what you want to change, as in `/waystone:setup add an accessibility lens`. If your project was set up before version 0.4, run the setup again to migrate the files.
+Use `/waystone:setup custom` to go through every option, or say what you want to change, as in `/waystone:setup add an accessibility lens`. If your project was set up before version 0.5, run the setup again to migrate the files.
 
 ### `/waystone:kickoff`
 
-Defines who the product is for, what goes into the MVP, the main technical decisions and the next blocks. The setup calls it when these are not clear, and you can run it again if the direction changes.
+Defines who the product is for, what goes into the MVP, the main technical decisions and the next features. The setup calls it when these are not clear, and you can run it again if the direction changes.
 
 If the project already has docs, it checks them against the code and shows what is out of date or in conflict. What is already good can stay where it is. For decisions that are hard to undo, it consults a council, where two or three agents give separate opinions, and you decide.
 
 ### `/waystone:brainstorm`
 
-Opens a block and talks through the problem and the scope with you, a few questions at a time and always with a recommendation. Decisions are saved during the conversation, so you can stop and continue later.
+Opens a feature and talks through the problem and the scope with you, a few questions at a time and always with a recommendation. Decisions are saved during the conversation, so you can stop and continue later.
 
 ### `/waystone:spec`
 
@@ -154,19 +154,19 @@ Writes the spec with the goal, the acceptance criteria and the tasks. Each crite
 
 An agent builds each task with tests, and the main session checks the work and makes one commit per task. Independent tasks, such as backend and frontend, run in parallel with up to 3 agents, and you can raise that limit to 5.
 
-In copilot mode, the default, the agent stops and asks when it meets a decision the spec did not settle. With `/waystone:implement autonomous`, it decides, writes it down, closes the block without stopping and shows you everything at the end. In both modes, you still approve the spec.
+In copilot mode, the default, the agent stops and asks when it meets a decision the spec did not settle. With `/waystone:implement autonomous`, it decides, writes it down, closes the feature without stopping and shows you everything at the end. In both modes, you still approve the spec.
 
 ### `/waystone:review`
 
-Runs every check, reviews the whole block, tries the result and gives you an overview of what was done and what is left to decide. In copilot mode, it asks if it can close the block or if you want to validate it first. In autonomous mode, it closes the block by itself, and stops only if something serious is left. Closing does the push, the pull request or the merge, depending on what you allowed in the setup.
+Runs every check, reviews the whole feature, tries the result and gives you an overview of what was done and what is left to decide. In copilot mode, it asks if it can close the feature or if you want to validate it first. In autonomous mode, it closes the feature by itself, and stops only if something serious is left. Closing does the push, the pull request or the merge, depending on what you allowed in the setup.
 
 ## Review
 
-The reviewer is an agent that did not write the code. It looks at behavior, bugs, security, architecture and code quality. There are ready-made lenses for React and UI, and you can create one for what matters in your project, as in `/waystone:setup add a performance lens`. To give extra attention to something in a single block, say it in the spec or in the command, as in `/waystone:review look closely at the import speed`.
+The reviewer is an agent that did not write the code. It looks at behavior, bugs, security, architecture and code quality. There are ready-made lenses for React and UI, and you can create one for what matters in your project, as in `/waystone:setup add a performance lens`. To give extra attention to something in a single feature, say it in the spec or in the command, as in `/waystone:review look closely at the import speed`.
 
 Tasks in sensitive areas, such as login and payments, get one more review before the commit.
 
-Anything blocking is fixed right away. Small, objective problems are fixed together at the end of the block. Anything with a cost or a trade-off comes to you, with a recommendation. In autonomous mode, it is written down in `docs/debts.md`. There is only one round. Only fixes in sensitive areas go back to the reviewer, once.
+Anything blocking is fixed right away. Small, objective problems are fixed together at the end of the feature. Anything with a cost or a trade-off comes to you, with a recommendation. In autonomous mode, it is written down in `docs/debts.md`. There is only one round. Only fixes in sensitive areas go back to the reviewer, once.
 
 In the setup you also choose the rigor, which is how much the review enforces the architecture you approved.
 
@@ -185,12 +185,12 @@ In the setup you also choose the rigor, which is how much the review enforces th
   lenses/          extra review lenses
 docs/              what belongs to the project
   product.md       who it is for and what goes into the MVP
-  roadmap.md       the next blocks
+  roadmap.md       the next features
   decisions.md     what was decided and what is still open
   debts.md         what was left for later
   rules/           code architecture and conventions
-  topics/          decisions about subjects that span several blocks
-  blocks/          one file per block
+  topics/          decisions about subjects that span several features
+  features/        one file per feature
 AGENTS.md          short instructions, read by both tools
 CLAUDE.md          imports AGENTS.md
 ```

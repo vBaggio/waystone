@@ -63,7 +63,7 @@ while read -r seg; do
     done
   fi
   if [[ -n "$blocked" ]]; then
-    msg="Waystone: pushing straight to a protected branch is blocked. Push the block's branch and open a pull request."
+    msg="Waystone: pushing straight to a protected branch is blocked. Push the feature's branch and open a pull request."
     [[ -n "$antigravity" ]] && { jq -n --arg r "$msg" '{decision:"deny",reason:$r}'; exit 0; }
     echo "$msg" >&2
     exit 2

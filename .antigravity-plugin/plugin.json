@@ -3,12 +3,12 @@
   "name": "waystone",
   "displayName": "Waystone",
   "version": "0.5.0",
-  "description": "Lightweight, flexible spec-driven development for solo engineers and small teams: small blocks, memory in the repo and review based on risk.",
+  "description": "Lightweight, flexible spec-driven development for solo engineers and small teams: small features, memory in the repo and review based on risk.",
   "logo": "assets/icon.png",
   "suggestedPrompts": [
     "Settle the direction of a new project from my idea",
     "Set up Waystone in this project",
-    "Open a new block of work"
+    "Open a new feature"
   ],
   "author": { "name": "vBaggio", "url": "https://github.com/vBaggio" },
   "homepage": "https://github.com/vbaggio/waystone",

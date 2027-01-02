@@ -40,7 +40,7 @@ Abra a ferramenta na pasta do projeto, novo ou existente, e rode o setup.
 /waystone:setup
 ```
 
-Leve o resultado para a branch principal, porque os blocos partem dela. Depois, comece o primeiro.
+Leve o resultado para a branch principal, porque as features partem dela. Depois, comece a primeira.
 
 ```text
 /waystone:brainstorm <o que você quer construir>
@@ -103,7 +103,7 @@ Você:     /waystone:implement
 
 Waystone: As 2 tarefas estão prontas, e os testes passaram. O review encontrou
           um erro de fuso horário, que já corrigi. Testei o cancelamento no app
-          e funcionou. Não ficou nada em aberto. Posso fechar o bloco ou
+          e funcionou. Não ficou nada em aberto. Posso fechar a feature ou
           você quer validar antes?
 
 Você:     Pode fechar.
@@ -111,18 +111,18 @@ Você:     Pode fechar.
 
 ## Como funciona
 
-O `setup` roda uma vez por projeto. Depois, o trabalho é dividido em blocos, como uma tela ou uma integração. Cada bloco tem a própria branch e passa por quatro etapas:
+O `setup` roda uma vez por projeto. Depois, o trabalho é dividido em features, como uma tela, uma integração ou uma melhoria técnica. Cada uma tem a própria branch e uma spec com até cinco tarefas, e passa por quatro etapas:
 
 | Etapa | O que o agente faz | O que você faz |
 | --- | --- | --- |
 | 1. `brainstorm` | pergunta, pesquisa e recomenda | decide o que entra e o que fica de fora |
 | 2. `spec` | escreve a spec de uma página | aprova ou pede mudanças |
 | 3. `implement` | escreve o código e os testes | responde às dúvidas que surgirem |
-| 4. `review` | confere, corrige e mostra o que foi feito | fecha o bloco ou valida antes |
+| 4. `review` | confere, corrige e mostra o que foi feito | fecha a feature ou valida antes |
 
 Esse é o modo copilot, que é o padrão. No autonomous, o agente faz as duas últimas etapas sem parar e mostra tudo no fim.
 
-Cada bloco tem um arquivo só. Ele começa como rascunho, vira a spec e termina com um resumo para quem fizer o próximo.
+Cada feature tem um arquivo só. Ele começa como rascunho, vira a spec e termina com um resumo para quem fizer a próxima.
 
 Correções pequenas não precisam de spec. Peça a correção, e o agente cria uma branch, corrige, testa, passa por um review e pede a sua aprovação.
 
@@ -134,17 +134,17 @@ Lê o projeto, pergunta o que não encontrou e grava a configuração, depois qu
 
 No final, um agente separado procura o que ficou sem definição, e você resolve na hora ou deixa em aberto com um prazo.
 
-Use `/waystone:setup custom` para passar por todas as opções, ou diga o que quer mudar, como em `/waystone:setup adicione uma lente de acessibilidade`. Se o projeto usa uma versão anterior à 0.4, rode o setup de novo para migrar os arquivos.
+Use `/waystone:setup custom` para passar por todas as opções, ou diga o que quer mudar, como em `/waystone:setup adicione uma lente de acessibilidade`. Se o projeto usa uma versão anterior à 0.5, rode o setup de novo para migrar os arquivos.
 
 ### `/waystone:kickoff`
 
-Define para quem é o produto, o que entra no MVP, as principais decisões técnicas e os próximos blocos. O setup chama o kickoff quando isso não está claro, e você pode rodar de novo se a direção mudar.
+Define para quem é o produto, o que entra no MVP, as principais decisões técnicas e as próximas features. O setup chama o kickoff quando isso não está claro, e você pode rodar de novo se a direção mudar.
 
 Se o projeto já tem documentação, ele confere com o código e mostra o que está desatualizado ou em conflito. O que já está bom pode continuar onde está. Nas decisões difíceis de desfazer, ele consulta um council, em que dois ou três agentes opinam separadamente, e você decide.
 
 ### `/waystone:brainstorm`
 
-Abre um bloco e conversa com você sobre o problema e o escopo, com poucas perguntas por vez e sempre com uma recomendação. As decisões são gravadas durante a conversa, então dá para parar e continuar depois.
+Abre uma feature e conversa com você sobre o problema e o escopo, com poucas perguntas por vez e sempre com uma recomendação. As decisões são gravadas durante a conversa, então dá para parar e continuar depois.
 
 ### `/waystone:spec`
 
@@ -154,19 +154,19 @@ Escreve a spec com o objetivo, os critérios de aceite e as tarefas. Cada crité
 
 Um agente implementa cada tarefa com testes, a sessão principal confere e faz um commit por tarefa. Tarefas independentes, como backend e frontend, rodam em paralelo com até 3 agentes, e você pode mudar esse limite para até 5.
 
-No modo copilot, que é o padrão, o agente para e pergunta quando aparece uma decisão que a spec não previu. Com `/waystone:implement autonomous`, ele decide, anota, fecha o bloco sem parar e mostra tudo no fim. Nos dois modos, a aprovação da spec continua sendo sua.
+No modo copilot, que é o padrão, o agente para e pergunta quando aparece uma decisão que a spec não previu. Com `/waystone:implement autonomous`, ele decide, anota, fecha a feature sem parar e mostra tudo no fim. Nos dois modos, a aprovação da spec continua sendo sua.
 
 ### `/waystone:review`
 
-Roda todas as verificações, faz o review do bloco inteiro, testa o resultado e mostra um panorama do que foi feito e do que ficou para decidir. No modo copilot, ele pergunta se pode fechar o bloco ou se você quer validar antes. No autonomous, ele fecha sozinho e só para se sobrar algo grave. Fechar faz o push, o pull request ou o merge, conforme o que você autorizou no setup.
+Roda todas as verificações, faz o review da feature inteira, testa o resultado e mostra um panorama do que foi feito e do que ficou para decidir. No modo copilot, ele pergunta se pode fechar a feature ou se você quer validar antes. No autonomous, ele fecha sozinho e só para se sobrar algo grave. Fechar faz o push, o pull request ou o merge, conforme o que você autorizou no setup.
 
 ## Review
 
-Quem faz o review é um agente que não escreveu o código. Ele olha comportamento, bugs, segurança, arquitetura e qualidade do código. Há lentes prontas para React e UI, e você pode criar uma para o que importa no seu projeto, como em `/waystone:setup adicione uma lente de performance`. Para dar mais atenção a algo em um bloco só, diga na spec ou no comando, como em `/waystone:review olhe com atenção a velocidade da importação`.
+Quem faz o review é um agente que não escreveu o código. Ele olha comportamento, bugs, segurança, arquitetura e qualidade do código. Há lentes prontas para React e UI, e você pode criar uma para o que importa no seu projeto, como em `/waystone:setup adicione uma lente de performance`. Para dar mais atenção a algo em uma feature só, diga na spec ou no comando, como em `/waystone:review olhe com atenção a velocidade da importação`.
 
 Tarefas em áreas sensíveis, como login e pagamentos, passam por um review a mais antes do commit.
 
-O que bloqueia é corrigido na hora. Problemas pequenos e objetivos são corrigidos juntos no fim do bloco. O que tem custo ou trade-off vai para você decidir, com uma recomendação. No modo autonomous, fica anotado em `docs/debts.md`. É uma rodada só. Apenas correções em áreas sensíveis voltam ao reviewer, uma vez.
+O que bloqueia é corrigido na hora. Problemas pequenos e objetivos são corrigidos juntos no fim da feature. O que tem custo ou trade-off vai para você decidir, com uma recomendação. No modo autonomous, fica anotado em `docs/debts.md`. É uma rodada só. Apenas correções em áreas sensíveis voltam ao reviewer, uma vez.
 
 No setup, você também escolhe o rigor, que é o quanto o review cobra da arquitetura que você aprovou.
 
@@ -185,12 +185,12 @@ No setup, você também escolhe o rigor, que é o quanto o review cobra da arqui
   lenses/          lentes extras de review
 docs/              o que é do projeto
   product.md       para quem é e o que entra no MVP
-  roadmap.md       os próximos blocos
+  roadmap.md       as próximas features
   decisions.md     o que foi decidido e o que está em aberto
   debts.md         o que ficou para depois
   rules/           arquitetura e convenções do código
-  topics/          decisões de assuntos que passam por vários blocos
-  blocks/          um arquivo por bloco
+  topics/          decisões de assuntos que passam por várias features
+  features/        um arquivo por feature
 AGENTS.md          instruções curtas, lidas pelas duas ferramentas
 CLAUDE.md          importa o AGENTS.md
 ```
