@@ -5,20 +5,22 @@ metadata:
   internal: true
 ---
 
-Read `.waystone/config.md` first. If it does not exist, ask the user to run `/waystone:setup` and stop.
+Read `.waystone/config.md` first. If it does not exist, ask the user to run `/waystone:setup` and stop. `docs/` in this skill is the docs folder set there. If it has a `## Paths` section, the project uses the layout from before version 0.4: use the paths it gives until `/waystone:setup` migrates them.
 
 1. Use the branch and the draft from the brainstorm. With no draft, create the branch and the file by the rules in step 4 of `/waystone:brainstorm`.
 2. Rewrite the block's file using the template below, without losing what the draft recorded. Nothing stays open: ask what is missing. It fits on one page.
-3. Update the state file, show the spec and **stop until the approver approves it, in any mode**. Once approved, change the status, commit and suggest a new session for `/waystone:implement`: the spec and the state are enough to continue.
+3. Update `.waystone/state.md`, show the spec and **stop until the approver approves it, in any mode**. Once approved, change the status, commit and suggest a new session for `/waystone:implement`: the spec and the state are enough to continue.
 
 Rules:
 - Every criterion says how it is proven. Without proof, it is not a criterion.
-- Up to five tasks. If it does not fit, split the block. A task delivers testable behavior, not a layer.
+- Up to five tasks. If it does not fit, split the block. A task delivers testable behavior, not a layer. The exception is a backend and a frontend that can be built at the same time, each with its own tests: settle the contract between them in the spec first.
+- Divide the work so that independent tasks can run in parallel, and fill in "depends on" and "touches" with care, because that is what decides it. Do not split a task only to have more agents.
 - Mark as **sensitive** every task that touches a sensitive area of `.waystone/config.md`.
 - Mark as **pattern** the first task of its kind, such as the first module or the first screen. The rest of the project will copy it, so it gets its own stop.
 - The spec is enough for the agent: point to the files and the exact sections each task uses. Do not paste code or repeat what is in the docs.
-- Decisions for this block go in Decisions, one line each, with the reason. For a new subject, add a line to the index in the decisions file.
+- Decisions for this block go in Decisions, one line each, with the reason. For a new subject, add a line to the index in `docs/decisions.md`.
 - A screen task points to its design, what stays out of it and the states it shows. A screen with no design gets one before approval.
+- New files follow the structure in `docs/rules/`. If the block needs a folder, layer or pattern the rules do not have, ask, and update the rules with the answer.
 - A design question goes to the approver. It is never a silent choice.
 
 Write it in the docs language.
@@ -45,6 +47,9 @@ Two or three lines.
 
 ## Deviations
 None.
+
+## Pending
+What the reviews of each task found and did not block. Emptied by `/waystone:review`.
 
 ## Decisions
 | Decision | Reason or scope |

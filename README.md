@@ -22,7 +22,7 @@ Working with no process at all does not help either: the agent forgets what you 
 
 - You stay in control. No block gets built without your approval, and you are the one who validates the result. To follow closely, use copilot mode, which asks along the way. In autonomous mode, the agent decides, writes down what it decided and shows you at the end.
 - The process fits a small project. Each block of work has a single file, with a one-page spec and at most five tasks, and goes through one round of review.
-- It helps save tokens and context. Specs are short, each agent reads only what its task needs, and at most two work at the same time during the build and the review.
+- It helps save tokens and context. Specs are short, each agent reads only what its task needs, and you set how many work at the same time.
 - Decisions and progress live in the repo, in Markdown. You can run `/clear` between steps, change machines or move from Claude Code to Antigravity without losing what was agreed.
 - The review is done by another agent, which did not write the code, and only a serious problem holds the block. Login, payments and other sensitive areas get one more review.
 - For decisions that are expensive to undo, you can hear a council: two or three agents give separate opinions, and you decide.
@@ -103,7 +103,7 @@ If the commands do not show up, start a new session. Antigravity lists them with
 /waystone:setup
 ```
 
-It checks if the project has a clear direction. If it is still an idea, or the docs are thin or out of date, it offers to work that out with you first. Then it writes the config.
+It checks if the project has a clear direction. If it is still an idea, or the docs are thin or out of date, it offers to work that out with you first. Then it recommends a code architecture for you to accept or adjust, and writes the config.
 
 Commit the result to your main branch. Blocks start from there.
 
@@ -134,19 +134,22 @@ Small fixes skip the brainstorm and the spec: ask for the fix, and it gets its o
 
 Start here, in a new or an existing project. Writes down how your project works, so the other commands can follow it. It reads the repo first and asks only about what it could not find.
 
+- **Code architecture:** it recommends folders, layers, naming and patterns for your stack, after checking the official docs. Accept it, adjust it, or point to a repo you like. You also choose the rigor, which is how much of it the review enforces. See [Review](#review).
 - **Direction first:** if the docs do not say who the product is for, what is in scope, the main architecture decisions and what comes next, it shows what is missing and offers `kickoff`. You can go on without it.
-- **`standard`** uses ready-made choices, taken from a real product built by one engineer. It asks who approves, the language, the sensitive areas and the rules your product must never break.
+- **`standard`** uses ready-made choices for the rest, taken from a real product built by one engineer. It asks who approves, the language, the sensitive areas and the rules your product must never break.
 - **`custom`** goes through every choice with you.
 - **A topic** changes one part later: `/waystone:setup add an accessibility lens`.
-- **Writes:** `.waystone/config.md`, code conventions, review lenses and a short section in `AGENTS.md`. It shows the list before writing.
+- **Final check:** an agent that did not take part looks for loose ends, and you settle each one or leave it open with a deadline. The result is saved, so it runs only once.
+- **Writes:** `.waystone/config.md`, code conventions, review lenses and a short section in `AGENTS.md`. It shows the list before writing. Run it again in a project from before version 0.4, and it offers to move the files to the new places.
 
 ### `/waystone:kickoff [idea]`
 
 Settles where the project is going: who it is for, what the MVP includes, the architecture and a short roadmap. `setup` calls it when needed, and you can run it yourself when the direction changes.
 
 - **New project:** starts from your idea and works it out with you.
-- **Existing project:** reviews the docs against the code, shows what is good, thin, stale or conflicting, and proposes how to fill the gaps. You choose if the good docs stay as they are or move to the Waystone format, and nothing changes without your approval.
+- **Existing project:** reviews the docs against the code, shows what is good, thin, stale or conflicting, and proposes how to fill the gaps. You choose if each good doc stays where it is, with a pointer to it, or moves to the Waystone format, and nothing changes without your approval.
 - **Council:** for decisions that are expensive to undo, two or three agents give independent opinions, each from a different point of view. You see where they disagree, and you decide.
+- **Roadmap:** each of the next three blocks says what is in, what is out, what it depends on and when it is done. A "maybe" goes to the open list, with a deadline.
 - **Writes:** product context, decisions and roadmap, in `docs/`.
 - **Stops:** for your approval of the final summary.
 
@@ -154,6 +157,7 @@ Settles where the project is going: who it is for, what the MVP includes, the ar
 
 Opens a block. It talks through the problem and the scope, a few questions at a time, each with a recommendation.
 
+- **Checks first:** if the setup was never checked, or an open decision affects this block, it settles that with you before going on. You can choose to go on anyway.
 - **Writes:** a draft with every decision, as you make it. If you stop halfway, run it again and it continues from the draft.
 - **Stops:** when you both agree on what is in and what is out.
 
@@ -169,12 +173,13 @@ Turns the draft into a one-page spec: goal, acceptance criteria and tasks. Every
 Builds the approved spec. An implementer agent writes each task with its tests, the main session checks the result, and each task becomes one commit.
 
 - **Sensitive tasks** get an independent review before the commit.
+- **In parallel:** tasks that do not depend on each other, such as the backend and the frontend, run at the same time. The standard is up to 3 agents, and you can set from 1 to 5.
 - **Mode:** the argument changes the mode for this block. See [Copilot or autonomous](#copilot-or-autonomous).
 - **Resume:** run it again after an interruption, and it continues from the tasks still open.
 
 ### `/waystone:review`
 
-Closes the block. It runs every check, reviews the whole block once, fixes what is blocking and prepares your validation.
+Closes the block. It runs every check, fixes the small problems noted along the way, reviews the whole block once and prepares your validation.
 
 - **You get:** the app running with throwaway data, or the commands to run, plus a script to follow and the decisions the agent made alone.
 - **Stops:** for your validation, always.
@@ -184,22 +189,24 @@ Closes the block. It runs every check, reviews the whole block once, fixes what 
 
 ```text
 .waystone/
-  config.md        who approves, sensitive areas, commands, Git rules, paths
-  rules/           your code conventions, one file per area
+  config.md        who approves, mode, rigor, sensitive areas, commands, Git rules
+  state.md         where the work is now, in up to 10 lines
   lenses/          extra review lenses, if you chose any
+docs/
+  product.md       who it is for and what the MVP includes
+  roadmap.md       the next blocks
+  decisions.md     decisions for the whole project, and what is still open
+  debts.md         what was left for later
+  rules/           code architecture and conventions, one file per area
+  topics/          decisions about subjects with more blocks ahead
+  blocks/          one file per block
 AGENTS.md          a short section about the workflow
 CLAUDE.md          one line that imports AGENTS.md
-docs/
-  state.md         where the project is now, in up to 10 lines
-  decisions.md     decisions for the whole project
-  debts.md         what was left for later
-  blocks/          one file per block
-  topics/          decisions about subjects with more blocks ahead
-  product.md       product context, if you used kickoff
-  roadmap.md       roadmap, if you used kickoff
 ```
 
-It is all plain Markdown, and you can edit it by hand. Both tools read the same files, so a block started in one can continue in the other. The setup can use other paths if your docs already have a place.
+`.waystone/` is how the agents work, and `docs/` is your project. The places are fixed, so no agent has to look for them. If you already have a good doc, it can stay where it is, and the fixed file only points to it. You can also use another folder instead of `docs/`.
+
+It is all plain Markdown, and you can edit it by hand. Both tools read the same files, so a block started in one can continue in the other.
 
 Prompts are in English. Conversations and project docs follow the language you choose.
 
@@ -216,15 +223,33 @@ These stay fixed in both modes:
 
 - You approve the spec and validate the result.
 - Tasks in sensitive areas are reviewed before the commit.
-- Review is one round and fixes only what is blocking. You choose what to do with the rest.
+- Review is one round. It fixes what is blocking and the small objective problems, and you choose what to do with the rest.
 
 ## Review
 
 The reviewer is a separate agent that did not write the code. It looks through lenses:
 
-- **Always on:** behavior, bugs, security and code.
+- **Always on:** behavior, bugs, security, architecture and code.
 - **Optional:** React and UI come ready to adapt. The UI lens opens the app in the browser and checks states, keyboard, sizes and text.
 - **Yours:** ask for one with `/waystone:setup add a <subject> lens`.
+
+What it finds goes one of three ways:
+
+| | What it is | What happens |
+| --- | --- | --- |
+| Blocking | a bug, a security risk, a criterion not met or a rule broken | fixed right away |
+| Quick fix | objective, a few lines, one sensible way to do it | fixed in one batch at the end of the block, and listed for you |
+| To decide | has a cost or a trade-off, or is rare | you see the cost and a recommendation, and choose |
+
+The architecture lens compares the code with the rules you approved in `docs/rules/`. The rigor says what blocks the review:
+
+| Rigor | What blocks | Good for |
+| --- | --- | --- |
+| `strict` | any rule you approved | a product that will grow, or a dev with a defined standard |
+| `guided` | folders, layers and dependencies. The rest is a suggestion | most projects |
+| `free` | no architecture rule. Bugs, security and tests still count | prototypes and experiments |
+
+Change it at any time with `/waystone:setup rigor`. It applies from then on, and existing code is not refactored.
 
 ## Requirements
 

@@ -1,12 +1,12 @@
 {
   "name": "waystone",
   "description": "Lightweight spec-driven development for Claude Code and Antigravity: small blocks, memory in the repo and review based on risk.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": { "name": "vBaggio", "url": "https://github.com/vBaggio" },
   "homepage": "https://github.com/vbaggio/waystone",
   "repository": "https://github.com/vbaggio/waystone",
   "license": "MIT",
-  "agents": ["./agents/claude/advisor.md", "./agents/claude/implementer.md", "./agents/claude/reviewer.md"],
+  "agents": ["./agents/claude/advisor.md", "./agents/claude/checker.md", "./agents/claude/implementer.md", "./agents/claude/reviewer.md"],
   "hooks": {
     "PreToolUse": [
       {

@@ -11,18 +11,21 @@ Skip what the repo, the docs or the conversation already answer.
 3. The sensitive areas. Suggest them from the product and the code.
 4. The two or three rules the product must never break.
 
+The code architecture is also asked, in its own step of the skill.
+
 ## Choices
 
 | Subject | Standard |
 | --- | --- |
 | Mode | copilot; autonomous per block, with `/waystone:implement autonomous` |
+| Parallel agents | 3, and up to 5 if the user wants |
 | Reserved to the approver | new technology or library, global state, product scope, visual direction |
-| Lenses | the four core ones; `react` if the project uses React; `ui` if it has screens |
+| Lenses | the five core ones; `react` if the project uses React; `ui` if it has screens |
 | "You can close it" authorizes | push, pull request and merge with CI green |
 | Branches | `b<n>-<name>` for a block, `fix/<name>` for a small fix, always from the remote base branch |
-| Docs | state, decisions, debts, topics and blocks in `docs/`; roadmap and product context if they exist |
+| Docs folder | `docs/`, unless it is already used for something else, such as a published site |
 | Commands | the ones found in the repo |
-| Code conventions | one rules file per area, with what the code or the kickoff docs already show. A rule a machine can check becomes lint or a test |
+| Code architecture | recommended for the project, with rigor `guided` unless the project or the user points to another. A rule a machine can check becomes lint or a test |
 | Browser tests, if the project has them | the central paths, login and separation between customers, up to five new ones per block. Variations go in faster tests |
 | Pattern tasks | the first module and the first screen stop for approval, and their paths go to the rules file |
 

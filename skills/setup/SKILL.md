@@ -7,11 +7,13 @@ metadata:
   internal: true
 ---
 
-Goal: write down how this project works, so the other Waystone skills can stay generic. Write only what the user confirmed. Rules invented on the first day are noise; the good ones come later, from real friction, through `/waystone:review`.
+Goal: write down how this project works, so the other Waystone skills can stay generic. Write only what the user confirmed. Process rules invented on the first day are noise; the good ones come later, from real friction, through `/waystone:review`. Code architecture is the exception: with no rules, each agent invents its own.
 
-The paths `templates/`, `lenses/` and `presets/` below are inside this skill's own folder.
+The paths `templates/`, `guides/`, `lenses/` and `presets/` below are inside this skill's own folder. Open them with the file reading tool, because a shell command outside the project asks for permission. Read `guides/asking.md` before the first question.
 
-**With a topic in the arguments and an existing `.waystone/config.md`:** change only that topic, following the matching steps below.
+**With a topic in the arguments and an existing `.waystone/config.md`:** change only that topic, following the matching steps below, and check it yourself at the end.
+
+**With no topic and an existing `.waystone/config.md`:** keep what is settled and cover only what is missing. If the config has a `## Paths` section, offer the migration in step 6.
 
 ## 1. Look before asking
 
@@ -26,60 +28,86 @@ The rules depend on the scope and the stack, so check this before asking about r
 1. Who it is for and which problem it solves.
 2. What is in the current version or MVP, and what is out.
 3. The stack and the main architecture decisions, with the reason for the ones that are expensive to change.
-4. What comes next, at least the first block.
+4. What comes next: for the first blocks, what is in, what is out and how to know each is done.
+
+A leaning, such as "probably" or "we could", does not answer any of them.
 
 Show the result in up to six lines: what is clear, and what is missing, vague, stale or conflicting, with the file where you saw it. Then:
 
 - **Good enough:** go on. Use these docs without asking again. What is under "For the setup" in the decisions file moves to its final place.
 - **Empty project, or not good enough:** recommend `/waystone:kickoff` and say what it would do here: settle the direction from the idea, or review and consolidate what exists. If the user accepts, follow that skill now, and once its result is approved come back and continue from step 3.
-- **The user prefers to go on without it:** respect that and do not insist. What does not exist yet stays as `to be defined`, and the gaps go to debts.
+- **The user prefers to go on without it:** respect that and do not insist. The gaps go to Open, in the decisions file, with the block each must be decided before.
 
 ## 3. Standard or custom
 
 Show in a few lines what you found and offer two paths, unless the arguments already choose one:
 
 - **Standard (recommended):** the choices in `presets/standard.md`. Ask only what that file says cannot be guessed, all at once.
-- **Custom:** the full interview in step 4.
+- **Custom:** the full interview in step 5.
 
-## 4. Interview
+## 4. Code architecture
+
+In both paths, follow `guides/architecture.md`: understand, research, recommend, and let the user accept, adjust or bring their own. Agree on the rigor too. Do this even if nobody brings it up, because moving code later is expensive. If the kickoff or an existing doc already settled part of it, start from there.
+
+## 5. Interview
 
 Ask only what the repo cannot tell you. Use the question tool if there is one, a few questions at a time, each with your recommendation first. Skip what is already clear.
 
 1. **Product:** what it does, for whom, and the two or three rules that must never break.
 2. **People and language:** who approves, which areas they know less (those get extra lenses and plainer explanations), the language for conversation and docs, and the language for code.
-3. **Mode:** copilot stops at open decisions and pattern tasks. Autonomous decides, records, and brings everything at the end. This is the default; each block can change it.
+3. **Mode:** copilot stops at open decisions and pattern tasks. Autonomous decides, records, and brings everything at the end. This is the default; each block can change it. Also how many implementers can work at the same time: 3 is the standard and 5 the most. More is faster and spends tokens faster too.
 4. **Sensitive areas:** where a mistake costs the most, such as login, separation between customers, payments or untrusted files. Suggest them from the product and the code.
 5. **Commands:** affected tests, full check, how to run the app with throwaway data, and any check that CI does not run.
-6. **Code conventions:** confirm the ones you found. In a new or small project, agree on the folder structure and naming before the first block, because moving packages later is expensive.
-7. **Lenses:** behavior, bugs, security and code are always on. Offer `react` and `ui` if they fit, and propose one for any area the approver knows less.
-8. **Closing:** what "you can close it" authorizes: push only, push and pull request, or also the merge with CI green.
-9. **Docs:** where state, decisions, debts, topics and blocks live. Reuse what exists.
+6. **Lenses**, the points of view of the review: behavior, bugs, security, architecture and code are always on. Offer `react` and `ui` if they fit, and propose one for any area the approver knows less.
+7. **Closing:** what "you can close it" authorizes: push only, push and pull request, or also the merge with CI green.
+8. **Docs folder:** `docs/`, unless it already has another use.
 
 **Not configurable, in either path.** If asked, explain that these are what makes the workflow hold:
 - The user approves the spec and validates the end of the block.
 - Sensitive tasks are reviewed before the commit.
-- Review is one round and fixes only what is blocking.
+- Review is one round. It fixes what is blocking and the small objective fixes, and the rest is the approver's choice.
 - The agent stops before anything that cannot be undone.
 
-## 5. Show, then write
+## 6. Where things go
 
-Show the list of files to create or change, with the main content of each, and wait for approval. Never overwrite: merge into what exists, and ask when two rules conflict.
+The places are fixed, so that no skill or agent has to look for them. The test: if Waystone were removed tomorrow, would this still matter? If yes, it belongs to the project.
 
-Write `.waystone/config.md` first, then the rules, and `AGENTS.md` last, so it never points to something that does not exist. Everything works in both Claude Code and Antigravity, so the instructions live in `AGENTS.md`, which Antigravity reads, and `CLAUDE.md` only imports it. If `CLAUDE.md` already has content, keep it and add the import. If the project already has a rules folder, such as `.claude/rules/`, keep using it and set its path in the config.
+- **`.waystone/`, how the agents work:** `config.md`, `state.md`, `lenses/`.
+- **`docs/`, the project:** `product.md`, `roadmap.md`, `decisions.md`, `debts.md`, `rules/`, `topics/`, `blocks/`.
+
+**Docs that already exist.** For each one that plays a role above, if the kickoff did not ask yet, ask once:
+- **Convert:** the content moves to the fixed file, and links to the old one are fixed. Recommend this when docs are long, mix subjects or repeat each other.
+- **Keep:** the doc stays where it is, and the fixed file is one line that points to it, plus only what the doc does not cover. Recommend this when other people or tools use it. A rules folder a tool loads by itself, such as `.claude/rules/`, is kept this way.
+
+Either way each subject ends in one place. Do not leave half a doc moved. Docs made for users or other teams, such as the README, are left alone.
+
+**Migration from before version 0.4.** With no block in progress, propose: `.waystone/rules/` to `docs/rules/`, `docs/state.md` to `.waystone/state.md`, other paths of the old `## Paths` to the fixed ones by the choice above, the config rewritten from the template with the same values, and the references in `AGENTS.md`. Use `git mv`, in a commit of its own. With a block in progress, close it first.
+
+## 7. Show, then write
+
+Show the list of files to create or change, with the main content of each, and wait for approval. If the project already has code or a remote, work on a branch, `chore/waystone-setup`, from the base branch with `--no-track`, or on the one the kickoff opened. Never overwrite: merge into what exists, and ask when two rules conflict.
+
+Write `.waystone/config.md` first, then the rules, and `AGENTS.md` last, so it never points to something that does not exist. Everything works in both Claude Code and Antigravity, so the instructions live in `AGENTS.md`, which Antigravity reads, and `CLAUDE.md` only imports it. If `CLAUDE.md` already has content, keep it and add the import.
 
 | File | From | Content |
 | --- | --- | --- |
-| `.waystone/config.md` | `templates/config.md` | people, mode, sensitive areas, commands, Git, paths, lenses |
-| `AGENTS.md` | `templates/agents-md.md` | short section, pointing to the state file and the rules |
+| `.waystone/config.md` | `templates/config.md` | readiness, people, mode, rigor, sensitive areas, commands, Git, docs folder, lenses |
+| `AGENTS.md` | `templates/agents-md.md` | short section, pointing to the state and to each rules file, with when to read it |
 | `CLAUDE.md` | new, or one line added | the line `@AGENTS.md` |
-| `.waystone/rules/<area>.md` | confirmed conventions | one file per area, listed in `AGENTS.md` with when to read it |
+| `docs/rules/<area>.md` | `templates/rules.md` | the approved architecture, one file per area |
 | `.waystone/lenses/<name>.md` | `lenses/` or new | adapted to the project, with what does not apply removed |
-| state, decisions and debts | `templates/` | in the docs language |
+| `.waystone/state.md`, `docs/decisions.md`, `docs/debts.md` | `templates/` | in the docs language |
 
 Keep the field labels of `.waystone/config.md` in English, because the skills and the push guard look for them. Values can be in any language. Headings in the other docs follow the docs language.
 
 Everything in `AGENTS.md` is read in every session, so keep it short and point to the rest.
 
-## 6. Close
+Leave no placeholder behind. What has no answer yet goes to Open, in `docs/decisions.md`, with the block it must be decided before. In an empty project that includes the commands.
 
-Check that every path and command you wrote exists or runs. List what was created and what was left open. Offer to commit. Blocks start from the base branch, so the setup has to reach it before the first one: say so, and explain how in this project. Then suggest a new session and `/waystone:brainstorm` for the first block.
+## 8. Check
+
+Run every command you wrote, when there is something to run. Then follow `guides/readiness.md` for the setup and the direction together. The setup is not done before Readiness is filled in.
+
+## 9. Close
+
+List what was created and what was left open, with when each item has to be decided. Offer to commit. Blocks start from the base branch, so the setup has to reach it before the first one: say so, and explain how in this project. Then suggest a new session and `/waystone:brainstorm` for the first block.
