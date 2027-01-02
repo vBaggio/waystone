@@ -10,48 +10,9 @@
 
 **A alternativa leve e flexível aos frameworks tradicionais de desenvolvimento spec-driven (SDD).**
 
-O Waystone é para devs, solo ou em times pequenos, que querem construir um MVP ou escalar um projeto pequeno com o Claude Code ou o Antigravity. Ele pega o que o SDD tem de melhor, que é definir bem o que vai ser construído antes de escrever código, e deixa de fora as cerimônias dos frameworks grandes.
+O Waystone é um plugin para o Claude Code e o Antigravity, feito para projetos de pequeno e médio porte, de devs solo ou equipes pequenas. Você define com o agente o que vai ser construído e aprova uma spec de uma página. Ele implementa e testa, outro agente faz o review, e você valida o resultado.
 
-Você aprova uma spec de uma página, um agente implementa e testa, outro faz o review e, no fim, você valida.
-
-## Por que o Waystone?
-
-Já tentou usar um framework de SDD e viu o agente abrir uma dúzia de subagentes, encher o repo de arquivos Markdown e queimar os seus tokens antes da primeira linha de código? O Waystone foi feito para resolver isso em projetos menores.
-
-- Nada é implementado sem a sua aprovação, e um bloco só fecha depois que você valida o resultado.
-- Cada bloco tem um arquivo só, com uma spec de uma página e até cinco tarefas.
-- As specs são curtas e cada agente lê só o que a tarefa pede, o que ajuda a economizar tokens e contexto.
-- As decisões e o andamento ficam no repo. Você pode usar `/clear`, trocar de máquina ou passar de uma ferramenta para a outra e continuar o trabalho.
-- A stack, a arquitetura do código e o quanto o agente decide sozinho são escolhas suas.
-
-Se o seu projeto depende da aprovação de vários departamentos, um processo mais pesado vai servir melhor.
-
-[Quick start](#quick-start) · [Como funciona](#como-funciona) · [Comandos](#comandos) · [Review](#review) · [O que entra no repo](#o-que-entra-no-repo) · [Requisitos](#requisitos)
-
-## Veja na prática
-
-Um exemplo resumido, em uma biblioteca que divide contas entre amigos.
-
-```text
-Você:     /waystone:brainstorm dividir a conta por peso
-Waystone: Quem fica com os centavos que sobram? Sugiro os maiores restos
-          e, no empate, quem vem primeiro.
-Você:     Concordo. Porcentagem fica de fora.
-Waystone: Gravado em docs/blocks/b1-split-by-weight.md. Pronto para a spec.
-
-Você:     /waystone:spec
-Waystone: 9 critérios, cada um com a sua prova. 1 tarefa, sensível porque mexe com dinheiro.
-          Acrescentei um ponto: total acima do limite seguro de inteiros é recusado.
-          Você aprova?
-Você:     Aprovado.
-
-Você:     /waystone:implement autonomous
-Waystone: Tarefa 1 feita e testada. Outro agente fez o review e aprovou antes do commit.
-
-Waystone: O B1 está pronto para você validar. 9 de 9 testes passam.
-          Veja o que rodar e o que deve aparecer.
-Você:     Pode fechar.
-```
+[Quick start](#quick-start) · [Por que usar](#por-que-usar) · [Como funciona](#como-funciona) · [Comandos](#comandos) · [Review](#review) · [O que entra no repo](#o-que-entra-no-repo)
 
 ## Quick start
 
@@ -104,6 +65,40 @@ agy plugin install https://github.com/vbaggio/waystone
 
 </details>
 
+## Por que usar
+
+Quem já usou um framework de SDD em um projeto menor deve conhecer a situação. Você pede uma funcionalidade simples, o agente abre vários subagentes, gera uma pilha de arquivos Markdown e gasta boa parte dos tokens antes de chegar ao código. O Waystone mantém a spec e o review, e corta o resto.
+
+- **Você fica no controle.** Nenhum bloco é implementado sem a sua aprovação nem fechado sem a sua validação.
+- **O contexto fica enxuto.** A spec cabe em uma página, e cada agente lê só o que a tarefa pede.
+- **Nada se perde entre sessões.** Decisões e andamento ficam no repo, então dá para usar `/clear` ou trocar de ferramenta e continuar.
+- **Segue o seu jeito de trabalhar.** A stack, a arquitetura e a autonomia do agente são escolhas suas.
+
+## Veja na prática
+
+Um exemplo resumido, em uma biblioteca que divide contas entre amigos.
+
+```text
+Você:     /waystone:brainstorm dividir a conta por peso
+Waystone: Quem fica com os centavos que sobram? Sugiro os maiores restos
+          e, no empate, quem vem primeiro.
+Você:     Concordo. Porcentagem fica de fora.
+Waystone: Gravado em docs/blocks/b1-split-by-weight.md. Pronto para a spec.
+
+Você:     /waystone:spec
+Waystone: 9 critérios, cada um com a sua prova. 1 tarefa, sensível porque mexe com dinheiro.
+          Acrescentei um ponto: total acima do limite seguro de inteiros é recusado.
+          Você aprova?
+Você:     Aprovado.
+
+Você:     /waystone:implement autonomous
+Waystone: Tarefa 1 feita e testada. Outro agente fez o review e aprovou antes do commit.
+
+Waystone: O B1 está pronto para você validar. 9 de 9 testes passam.
+          Veja o que rodar e o que deve aparecer.
+Você:     Pode fechar.
+```
+
 ## Como funciona
 
 ```text
@@ -115,13 +110,13 @@ você                   decide         aprova                 valida e fecha
 
 Um bloco é uma parte do trabalho com branch própria, como uma tela ou uma integração. O arquivo dele começa como rascunho, vira a spec e termina com um resumo para quem fizer o próximo.
 
-Correções pequenas não precisam de spec. Peça a correção, e o agente cria uma branch, corrige, testa e passa por um review.
+Correções pequenas não precisam de spec. Peça a correção, e o agente cria uma branch, corrige, testa, passa por um review e pede a sua aprovação.
 
 ## Comandos
 
 ### `/waystone:setup`
 
-Lê o projeto, pergunta só o que não encontrou e grava a configuração. Ele também consulta a documentação da sua stack e recomenda uma arquitetura, com pastas, camadas e nomes de arquivos. Você pode aceitar, ajustar ou indicar um repo de que gosta.
+Lê o projeto, pergunta o que não encontrou e grava a configuração, depois que você aprova a lista de arquivos. Ele também consulta a documentação da sua stack e recomenda uma arquitetura, com pastas, camadas e nomes de arquivos. Você pode aceitar, ajustar ou indicar um repo de que gosta.
 
 No final, um agente separado procura o que ficou sem definição, e você resolve na hora ou deixa em aberto com um prazo.
 
@@ -131,7 +126,7 @@ Use `/waystone:setup custom` para passar por todas as opções, ou diga o que qu
 
 Define para quem é o produto, o que entra no MVP, as principais decisões técnicas e os próximos blocos. O setup chama o kickoff quando isso não está claro, e você pode rodar de novo se a direção mudar.
 
-Se o projeto já tem documentação, ele confere com o código e mostra o que está desatualizado ou em conflito. O que já está bom pode continuar onde está. Para decisões difíceis de desfazer, você pode pedir um council, em que dois ou três agentes opinam separadamente antes de você decidir.
+Se o projeto já tem documentação, ele confere com o código e mostra o que está desatualizado ou em conflito. O que já está bom pode continuar onde está. Nas decisões difíceis de desfazer, ele consulta um council, em que dois ou três agentes opinam separadamente, e você decide.
 
 ### `/waystone:brainstorm`
 
@@ -149,7 +144,7 @@ No modo copilot, que é o padrão, o agente para e pergunta quando aparece uma d
 
 ### `/waystone:review`
 
-Roda todas as verificações, faz o review do bloco inteiro e deixa o app rodando com dados de teste e um roteiro para você validar. Quando você responde "pode fechar", ele faz o push, o pull request ou o merge, conforme o que você autorizou no setup.
+Roda todas as verificações, faz o review do bloco inteiro e prepara a validação, com o app rodando com dados de teste ou os comandos para você conferir. Quando você responde "pode fechar", ele faz o push, o pull request ou o merge, conforme o que você autorizou no setup.
 
 ## Review
 
@@ -157,7 +152,7 @@ Quem faz o review é um agente que não escreveu o código. Ele olha comportamen
 
 Tarefas em áreas sensíveis, como login e pagamentos, passam por um review a mais antes do commit.
 
-O que bloqueia é corrigido na hora. Problemas pequenos e objetivos são corrigidos juntos no fim do bloco. O que tem custo ou trade-off vai para você decidir, com uma recomendação. É uma rodada só, para o review não virar um ciclo sem fim.
+O que bloqueia é corrigido na hora. Problemas pequenos e objetivos são corrigidos juntos no fim do bloco. O que tem custo ou trade-off vai para você decidir, com uma recomendação. É uma rodada só. Apenas correções em áreas sensíveis voltam ao reviewer, uma vez.
 
 No setup, você também escolhe o rigor, que é o quanto o review cobra da arquitetura que você aprovou.
 

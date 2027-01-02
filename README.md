@@ -10,48 +10,9 @@
 
 **The lightweight, flexible alternative to traditional spec-driven development (SDD) frameworks.**
 
-Waystone is for devs, solo or in small teams, who want to build an MVP or scale a small project with Claude Code or Antigravity. It takes the best of SDD, which is defining what to build before writing any code, and leaves out the ceremony of the big frameworks.
+Waystone is a plugin for Claude Code and Antigravity, made for small and medium projects by solo devs or small teams. You work out with the agent what to build and approve a one-page spec. It builds and tests, another agent does the review, and you validate the result.
 
-You approve a one-page spec, one agent builds and tests it, another reviews it, and you validate the result.
-
-## Why Waystone?
-
-Ever tried an SDD framework and watched your agent spin up a dozen subagents, fill the repo with Markdown files and burn through your tokens before the first line of code? Waystone was made to solve that in smaller projects.
-
-- Nothing gets built without your approval, and a block only closes after you validate the result.
-- Each block has a single file, with a one-page spec and up to five tasks.
-- Specs are short and each agent reads only what its task needs, which helps save tokens and context.
-- Decisions and progress live in the repo. You can run `/clear`, change machines or move from one tool to the other and keep working.
-- The stack, the code architecture and how much the agent decides alone are up to you.
-
-If your project needs sign-off from several departments, a heavier process will serve you better.
-
-[Quick start](#quick-start) · [How it works](#how-it-works) · [Commands](#commands) · [Review](#review) · [What goes into your repo](#what-goes-into-your-repo) · [Requirements](#requirements)
-
-## See it in action
-
-A shortened example, from a library that splits bills between friends.
-
-```text
-You:      /waystone:brainstorm split a bill by weight
-Waystone: Who gets the leftover cents? I suggest the largest remainders,
-          with ties going to whoever comes first.
-You:      Agreed. Percentages stay out.
-Waystone: Saved in docs/blocks/b1-split-by-weight.md. Ready for the spec.
-
-You:      /waystone:spec
-Waystone: 9 criteria, each with its proof. 1 task, sensitive because it handles money.
-          I added one thing: totals above the safe integer limit are rejected.
-          Do you approve?
-You:      Approved.
-
-You:      /waystone:implement autonomous
-Waystone: Task 1 built and tested. A separate reviewer approved it before the commit.
-
-Waystone: B1 is ready for you to validate. 9 of 9 tests pass.
-          Here is what to run and what you should see.
-You:      You can close it.
-```
+[Quick start](#quick-start) · [Why use it](#why-use-it) · [How it works](#how-it-works) · [Commands](#commands) · [Review](#review) · [What goes into your repo](#what-goes-into-your-repo)
 
 ## Quick start
 
@@ -104,6 +65,40 @@ agy plugin install https://github.com/vbaggio/waystone
 
 </details>
 
+## Why use it
+
+If you have used an SDD framework on a smaller project, you probably know how it goes. You ask for a simple feature, and the agent starts several subagents, writes a pile of Markdown files and spends a good part of your tokens before it gets to the code. Waystone keeps the spec and the review, and cuts the rest.
+
+- **You stay in control.** No block gets built without your approval or closed without your validation.
+- **Context stays small.** The spec fits on one page, and each agent reads only what its task needs.
+- **Nothing gets lost between sessions.** Decisions and progress live in the repo, so you can run `/clear` or switch tools and keep going.
+- **It works the way you do.** The stack, the architecture and how much the agent decides alone are up to you.
+
+## See it in action
+
+A shortened example, from a library that splits bills between friends.
+
+```text
+You:      /waystone:brainstorm split a bill by weight
+Waystone: Who gets the leftover cents? I suggest the largest remainders,
+          with ties going to whoever comes first.
+You:      Agreed. Percentages stay out.
+Waystone: Saved in docs/blocks/b1-split-by-weight.md. Ready for the spec.
+
+You:      /waystone:spec
+Waystone: 9 criteria, each with its proof. 1 task, sensitive because it handles money.
+          I added one thing: totals above the safe integer limit are rejected.
+          Do you approve?
+You:      Approved.
+
+You:      /waystone:implement autonomous
+Waystone: Task 1 built and tested. A separate reviewer approved it before the commit.
+
+Waystone: B1 is ready for you to validate. 9 of 9 tests pass.
+          Here is what to run and what you should see.
+You:      You can close it.
+```
+
 ## How it works
 
 ```text
@@ -115,13 +110,13 @@ you                  decide         approve                 validate and close
 
 A block is a piece of work with its own branch, such as a screen or an integration. Its file starts as a draft, becomes the spec and ends with a summary for whoever works on the next one.
 
-Small fixes do not need a spec. Ask for the fix, and the agent creates a branch, fixes it, tests it and gets it reviewed.
+Small fixes do not need a spec. Ask for the fix, and the agent creates a branch, fixes it, tests it, gets it reviewed and asks for your approval.
 
 ## Commands
 
 ### `/waystone:setup`
 
-Reads the project, asks only about what it could not find and writes the config. It also checks the docs of your stack and recommends an architecture, with folders, layers and file names. You can accept it, adjust it or point to a repo you like.
+Reads the project, asks about what it could not find and writes the config, after you approve the list of files. It also checks the docs of your stack and recommends an architecture, with folders, layers and file names. You can accept it, adjust it or point to a repo you like.
 
 At the end, a separate agent looks for anything left undefined, and you settle it right away or leave it open with a deadline.
 
@@ -131,7 +126,7 @@ Use `/waystone:setup custom` to go through every option, or say what you want to
 
 Defines who the product is for, what goes into the MVP, the main technical decisions and the next blocks. The setup calls it when these are not clear, and you can run it again if the direction changes.
 
-If the project already has docs, it checks them against the code and shows what is out of date or in conflict. What is already good can stay where it is. For decisions that are hard to undo, you can ask for a council, where two or three agents give separate opinions before you decide.
+If the project already has docs, it checks them against the code and shows what is out of date or in conflict. What is already good can stay where it is. For decisions that are hard to undo, it consults a council, where two or three agents give separate opinions, and you decide.
 
 ### `/waystone:brainstorm`
 
@@ -149,7 +144,7 @@ In copilot mode, the default, the agent stops and asks when it meets a decision 
 
 ### `/waystone:review`
 
-Runs every check, reviews the whole block and leaves the app running with test data and a script for you to validate. When you answer "you can close it", it does the push, the pull request or the merge, depending on what you allowed in the setup.
+Runs every check, reviews the whole block and prepares your validation, with the app running on test data or the commands for you to check. When you answer "you can close it", it does the push, the pull request or the merge, depending on what you allowed in the setup.
 
 ## Review
 
@@ -157,7 +152,7 @@ The reviewer is an agent that did not write the code. It looks at behavior, bugs
 
 Tasks in sensitive areas, such as login and payments, get one more review before the commit.
 
-Anything blocking is fixed right away. Small, objective problems are fixed together at the end of the block. Anything with a cost or a trade-off comes to you, with a recommendation. There is only one round, so the review does not go on forever.
+Anything blocking is fixed right away. Small, objective problems are fixed together at the end of the block. Anything with a cost or a trade-off comes to you, with a recommendation. There is only one round. Only fixes in sensitive areas go back to the reviewer, once.
 
 In the setup you also choose the rigor, which is how much the review enforces the architecture you approved.
 
