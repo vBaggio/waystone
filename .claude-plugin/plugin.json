@@ -1,7 +1,7 @@
 {
   "name": "waystone",
-  "description": "Lightweight spec-driven development for Claude Code and Antigravity: small blocks, memory in the repo and review based on risk.",
-  "version": "0.4.0",
+  "description": "Lightweight spec-driven development for Claude Code and Antigravity: small features, memory in the repo and review based on risk.",
+  "version": "0.5.0",
   "author": { "name": "vBaggio", "url": "https://github.com/vBaggio" },
   "homepage": "https://github.com/vbaggio/waystone",
   "repository": "https://github.com/vbaggio/waystone",

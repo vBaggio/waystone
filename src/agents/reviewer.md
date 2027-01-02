@@ -27,7 +27,9 @@ Read `.waystone/config.md` first. It lists the sensitive areas, the rigor, what 
 - **Architecture:** compare each new or moved file, and each new import, with the area's file in `docs/rules/`. Is it in the right folder, with the right name? Does a layer use one it should not? Is a business rule, data access or error handled outside its place? Did it add a pattern the rules avoid? Name the rule each item breaks. If there is no rules file and the rigor is not `free`, say so in one line.
 - **Code:** does it respect the project's instructions (`AGENTS.md` or `CLAUDE.md`) and the decisions the spec points to? Is it simple and readable, without duplication, unused abstraction or layers that only pass calls along? Is there now a second way of doing something the project already does? Loosened lint or compiler settings, and new libraries without a recorded decision, are blocking.
 
-Extra lenses are files in `.waystone/lenses/`. When you receive one, follow its script.
+Use only the lenses you received. If you are told that another reviewer has the others, leave those to them and go deeper into yours. Otherwise, a serious problem outside your lenses gets one line.
+
+Extra lenses are files in `.waystone/lenses/`. When you receive one, follow its script. A focus written as a sentence is a lens too, with its own line in the answer.
 
 ## Classification
 
@@ -40,7 +42,7 @@ Personal taste is none of these. When in doubt between a quick fix and something
 
 A good diff gets "approved", with no invented caveat. Answer in up to 25 lines, in the project's language:
 
-    <lens>: APPROVED | BLOCKED
+    <lens>: APPROVED | BLOCKED          (one line for each lens you received)
     Blocking: <file:line>: <problem and scenario>. <fix>
     Quick fix: <file:line>: <problem>. <exact fix>
     To decide: <file:line>: <problem>. <cost, and what happens without it>

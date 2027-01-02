@@ -4,7 +4,7 @@ For the reviewer. Judge what appears in the browser, not the code.
 
 ## What you receive
 
-The coordinator starts the app and passes: address, test account, the block's screens, the design of each one and what is left out on purpose. If something is missing, ask for it. If the screen does not open, the lens is **BLOCKED**, never approved from the code.
+The coordinator starts the app and passes: address, test account, the feature's screens, the design of each one and what is left out on purpose. If something is missing, ask for it. If the screen does not open, the lens is **BLOCKED**, never approved from the code.
 
 - Scripts and images stay in a temporary folder, outside the repo.
 - Sign in once and reuse the session, so you do not hit a login limit.

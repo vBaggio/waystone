@@ -13,7 +13,7 @@ The paths `templates/`, `guides/`, `lenses/` and `presets/` below are inside thi
 
 **With a topic in the arguments and an existing `.waystone/config.md`:** change only that topic, following the matching steps below, and check it yourself at the end.
 
-**With no topic and an existing `.waystone/config.md`:** keep what is settled and cover only what is missing. If the config has a `## Paths` section, offer the migration in step 6.
+**With no topic and an existing `.waystone/config.md`:** keep what is settled and cover only what is missing. If the config has a `## Paths` section or a **Block branch** field, offer the migration in step 6.
 
 ## 1. Look before asking
 
@@ -28,7 +28,7 @@ The rules depend on the scope and the stack, so check this before asking about r
 1. Who it is for and which problem it solves.
 2. What is in the current version or MVP, and what is out.
 3. The stack and the main architecture decisions, with the reason for the ones that are expensive to change.
-4. What comes next: for the first blocks, what is in, what is out and how to know each is done.
+4. What comes next: for the first features, what is in, what is out and how to know each is done.
 
 A leaning, such as "probably" or "we could", does not answer any of them.
 
@@ -36,7 +36,7 @@ Show the result in up to six lines: what is clear, and what is missing, vague, s
 
 - **Good enough:** go on. Use these docs without asking again. What is under "For the setup" in the decisions file moves to its final place.
 - **Empty project, or not good enough:** recommend `/waystone:kickoff` and say what it would do here: settle the direction from the idea, or review and consolidate what exists. If the user accepts, follow that skill now, and once its result is approved come back and continue from step 3.
-- **The user prefers to go on without it:** respect that and do not insist. The gaps go to Open, in the decisions file, with the block each must be decided before.
+- **The user prefers to go on without it:** respect that and do not insist. The gaps go to Open, in the decisions file, with the feature each must be decided before.
 
 ## 3. Standard or custom
 
@@ -55,15 +55,20 @@ Ask only what the repo cannot tell you. Use the question tool if there is one, a
 
 1. **Product:** what it does, for whom, and the two or three rules that must never break.
 2. **People and language:** who approves, which areas they know less (those get extra lenses and plainer explanations), the language for conversation and docs, and the language for code.
-3. **Mode:** copilot stops at open decisions and pattern tasks. Autonomous decides, records, and brings everything at the end. This is the default; each block can change it. Also how many implementers can work at the same time: 3 is the standard and 5 the most. More is faster and spends tokens faster too.
+3. **Mode:** copilot stops at open decisions and pattern tasks. Autonomous decides, records, closes the feature without asking and brings everything at the end. This is the default; each feature can change it. Also how many implementers can work at the same time: 3 is the standard and 5 the most. More is faster and spends tokens faster too.
 4. **Sensitive areas:** where a mistake costs the most, such as login, separation between customers, payments or untrusted files. Suggest them from the product and the code.
 5. **Commands:** affected tests, full check, how to run the app with throwaway data, and any check that CI does not run.
-6. **Lenses**, the points of view of the review: behavior, bugs, security, architecture and code are always on. Offer `react` and `ui` if they fit, and propose one for any area the approver knows less.
-7. **Closing:** what "you can close it" authorizes: push only, push and pull request, or also the merge with CI green.
+6. **Review lenses**, the points of view the final review uses. Ask this in both paths, as one question with the proposal ready for this project:
+   - **Standard:** one reviewer with behavior, bugs, security, architecture and code, plus `react` if the project uses React, and another one for `ui` if it has screens.
+   - **Suggested for this project:** at most one or two more, only when the product or the code clearly asks for it, with the reason. Examples: performance in something that processes large files, accessibility in a public site, a legal rule in health or finance, or an area the approver knows less. With no clear reason, suggest none.
+   - **The user can add** any other, and **remove** what they do not want: architecture, code, `react` and `ui` can go. Behavior, bugs and security stay, because closing a feature depends on them. In the custom path, say that architecture and code can have a reviewer of their own (`split`), which may find more details there and spends more tokens.
+
+   A new lens is a short file with what to look for, how to check it and what not to ask for. Show it before writing.
+7. **Closing:** what closing a feature does: push only, push and pull request, or also the merge with CI green. Say that in copilot mode it waits for the user to close the feature, and that in autonomous mode it happens without asking, including the merge if it is in.
 8. **Docs folder:** `docs/`, unless it already has another use.
 
 **Not configurable, in either path.** If asked, explain that these are what makes the workflow hold:
-- The user approves the spec and validates the end of the block.
+- The user approves the spec. In copilot mode they also close the feature, after validating it or only reading the overview.
 - Sensitive tasks are reviewed before the commit.
 - Review is one round. It fixes what is blocking and the small objective fixes, and the rest is the approver's choice.
 - The agent stops before anything that cannot be undone.
@@ -73,7 +78,7 @@ Ask only what the repo cannot tell you. Use the question tool if there is one, a
 The places are fixed, so that no skill or agent has to look for them. The test: if Waystone were removed tomorrow, would this still matter? If yes, it belongs to the project.
 
 - **`.waystone/`, how the agents work:** `config.md`, `state.md`, `lenses/`.
-- **`docs/`, the project:** `product.md`, `roadmap.md`, `decisions.md`, `debts.md`, `rules/`, `topics/`, `blocks/`.
+- **`docs/`, the project:** `product.md`, `roadmap.md`, `decisions.md`, `debts.md`, `rules/`, `topics/`, `features/`.
 
 **Docs that already exist.** For each one that plays a role above, if the kickoff did not ask yet, ask once:
 - **Convert:** the content moves to the fixed file, and links to the old one are fixed. Recommend this when docs are long, mix subjects or repeat each other.
@@ -81,7 +86,9 @@ The places are fixed, so that no skill or agent has to look for them. The test: 
 
 Either way each subject ends in one place. Do not leave half a doc moved. Docs made for users or other teams, such as the README, are left alone.
 
-**Migration from before version 0.4.** With no block in progress, propose: `.waystone/rules/` to `docs/rules/`, `docs/state.md` to `.waystone/state.md`, other paths of the old `## Paths` to the fixed ones by the choice above, the config rewritten from the template with the same values, and the references in `AGENTS.md`. Use `git mv`, in a commit of its own. With a block in progress, close it first.
+**Migration from before version 0.4.** With no feature in progress, propose: `.waystone/rules/` to `docs/rules/`, `docs/state.md` to `.waystone/state.md`, other paths of the old `## Paths` to the fixed ones by the choice above, the config rewritten from the template with the same values, and the references in `AGENTS.md`. Use `git mv`, in a commit of its own. With a feature in progress, close it first.
+
+**Migration from before version 0.5,** when a feature was called a block. With none in progress, propose, also in a commit of its own: `docs/blocks/` to `docs/features/`, its files from `b<n>-<name>.md` to `f<n>-<name>.md`, the same numbers in the roadmap, and the links to them. In the config, **Block branch** becomes **Feature branch**, and `"You can close it" authorizes` becomes **Closing a feature does**, after you ask if it also counts in autonomous mode, without asking each time. Old branches and commits keep their names.
 
 ## 7. Show, then write
 
@@ -102,7 +109,7 @@ Keep the field labels of `.waystone/config.md` in English, because the skills an
 
 Everything in `AGENTS.md` is read in every session, so keep it short and point to the rest.
 
-Leave no placeholder behind. What has no answer yet goes to Open, in `docs/decisions.md`, with the block it must be decided before. In an empty project that includes the commands.
+Leave no placeholder behind. What has no answer yet goes to Open, in `docs/decisions.md`, with the feature it must be decided before. In an empty project that includes the commands.
 
 ## 8. Check
 
@@ -110,4 +117,4 @@ Run every command you wrote, when there is something to run. Then follow `guides
 
 ## 9. Close
 
-List what was created and what was left open, with when each item has to be decided. Offer to commit. Blocks start from the base branch, so the setup has to reach it before the first one: say so, and explain how in this project. Then suggest a new session and `/waystone:brainstorm` for the first block.
+List what was created and what was left open, with when each item has to be decided. Offer to commit. Features start from the base branch, so the setup has to reach it before the first one: say so, and explain how in this project. Then suggest a new session and `/waystone:brainstorm` for the first feature.

@@ -35,7 +35,7 @@ One rules file per area (backend, frontend), from `templates/rules.md`, up to ab
 - Turn principles into rules. "Follow SOLID" cannot be checked. "A route never uses a repository directly" can.
 - Say what not to do when agents tend to do it: a `utils` folder, an interface with one implementation, a second way of doing the same thing.
 - Leave out what the linter or formatter already decides.
-- Mark what a machine can check, such as dependencies between layers. If the check does not exist yet, creating it goes to `docs/debts.md`, for the first block.
+- Mark what a machine can check, such as dependencies between layers. If the check does not exist yet, creating it goes to `docs/debts.md`, for the first feature.
 
 ## 5. Recommend
 
