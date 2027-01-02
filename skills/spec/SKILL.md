@@ -29,10 +29,11 @@ Rules:
 Write it in the docs language.
 
 ```markdown
-# F<n>: <Feature>
+# <F<n> or ticket code>: <Feature>
 
 **Status:** draft | scoped | waiting for approval | approved on <date> | done on <date>
 **Owner:** <name in Git>
+**Roadmap:** F<n>, only when the title has a ticket code and the feature is in the roadmap
 **Mode:** copilot | autonomous
 **Review focus:** none | <what this feature needs looked at with more attention, or an extra lens>
 

@@ -130,6 +130,10 @@ Correções pequenas não precisam de spec. Peça a correção, e o agente cria 
 
 Nenhum arquivo registra onde o trabalho está. O agente lê isso da branch e do status no arquivo da feature, então duas pessoas em duas features não sobrescrevem uma à outra. Cada arquivo diz quem é o responsável, e você pode perguntar ao agente quais features estão abertas e com quem. Os outros só veem uma feature depois do push da branch: ative **Share drafts** no setup para enviá-la desde o rascunho.
 
+### Nomes de branches
+
+As features são numeradas como `f1`, `f2` e assim por diante, como na branch `f1-login`. Se você usa o Jira ou outra ferramenta, escolha no setup o código da tarefa, como em `PROJ-123-login`, ou defina um padrão próprio, como `feature/{id}-{name}`. O agente pede o código ao abrir uma feature e o coloca nos commits e pull requests. Ele não se conecta à ferramenta.
+
 ## Comandos
 
 ### `/waystone:setup`

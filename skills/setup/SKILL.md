@@ -64,8 +64,9 @@ Ask only what the repo cannot tell you. Use the question tool if there is one, a
    - **The user can add** any other, and **remove** what they do not want: architecture, code, `react` and `ui` can go. Behavior, bugs and security stay, because closing a feature depends on them. In the custom path, say that architecture and code can have a reviewer of their own (`split`), which may find more details there and spends more tokens.
 
    A new lens is a short file with what to look for, how to check it and what not to ask for. Show it before writing.
-7. **Closing:** what closing a feature does: push only, push and pull request, or also the merge with CI green. Say that in copilot mode it waits for the user to close the feature, and that in autonomous mode it happens without asking, including the merge if it is in. When more than one person works in the repo, also ask about **Share drafts**: pushing each feature's branch from the draft on, so the others see who has what. The standard is `no`.
-8. **Docs folder:** `docs/`, unless it already has another use.
+7. **Names:** how features are told apart and how branches are named. Waystone's numbers (`f1-login`), the code from a project management tool such as Jira (`PROJ-123-login`), or a pattern of the user's own with `{id}` and `{name}` (`feature/PROJ-123-login`). Propose what the branches and commits of the repo already use. In the standard path, ask only if they show ticket codes or a pattern, or the user mentions a tool. Changing it later keeps the names of the features that already exist.
+8. **Closing:** what closing a feature does: push only, push and pull request, or also the merge with CI green. Say that in copilot mode it waits for the user to close the feature, and that in autonomous mode it happens without asking, including the merge if it is in. When more than one person works in the repo, also ask about **Share drafts**: pushing each feature's branch from the draft on, so the others see who has what. The standard is `no`.
+9. **Docs folder:** `docs/`, unless it already has another use.
 
 **Not configurable, in either path.** If asked, explain that these are what makes the workflow hold:
 - The user approves the spec. In copilot mode they also close the feature, after validating it or only reading the overview.

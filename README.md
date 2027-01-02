@@ -130,6 +130,10 @@ Small fixes do not need a spec. Ask for the fix, and the agent creates a branch,
 
 No file records where the work is. The agent reads it from the branch and the status in the feature's file, so two people on two features do not overwrite each other. Each file names its owner, and you can ask the agent which features are open and who has them. Others only see a feature after its branch is pushed: turn on **Share drafts** in the setup to push it from the draft on.
 
+### Branch names
+
+Features are numbered `f1`, `f2` and so on, as in the branch `f1-login`. If you use Jira or another tool, choose its ticket code in the setup, as in `PROJ-123-login`, or set a pattern of your own, such as `feature/{id}-{name}`. The agent asks for the code when it opens a feature, and puts it in commits and pull requests. It does not connect to the tool.
+
 ## Commands
 
 ### `/waystone:setup`
