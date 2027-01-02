@@ -12,7 +12,16 @@
 
 Waystone is a plugin for Claude Code and Antigravity, made for small and medium projects by solo devs or small teams. You work out with the agent what to build and approve a one-page spec. It builds and tests, another agent does the review, and you validate the result.
 
-[Quick start](#quick-start) · [Why use it](#why-use-it) · [How it works](#how-it-works) · [Commands](#commands) · [Review](#review) · [What goes into your repo](#what-goes-into-your-repo)
+[Why use it](#why-use-it) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Commands](#commands) · [Review](#review) · [What goes into your repo](#what-goes-into-your-repo)
+
+## Why use it
+
+If you have used an SDD framework on a smaller project, you probably know how it goes. You ask for a simple feature, and the agent starts several subagents, writes a pile of Markdown files and spends a good part of your tokens before it gets to the code. Waystone keeps the spec and the review, and cuts the rest.
+
+- **You stay in control.** No block gets built without your approval or closed without your validation.
+- **Context stays small.** The spec fits on one page, and each agent reads only what its task needs.
+- **Nothing gets lost between sessions.** Decisions and progress live in the repo, so you can run `/clear` or switch tools and keep going.
+- **It works the way you do.** The stack, the architecture and how much the agent decides alone are up to you.
 
 ## Quick start
 
@@ -65,38 +74,35 @@ agy plugin install https://github.com/vbaggio/waystone
 
 </details>
 
-## Why use it
-
-If you have used an SDD framework on a smaller project, you probably know how it goes. You ask for a simple feature, and the agent starts several subagents, writes a pile of Markdown files and spends a good part of your tokens before it gets to the code. Waystone keeps the spec and the review, and cuts the rest.
-
-- **You stay in control.** No block gets built without your approval or closed without your validation.
-- **Context stays small.** The spec fits on one page, and each agent reads only what its task needs.
-- **Nothing gets lost between sessions.** Decisions and progress live in the repo, so you can run `/clear` or switch tools and keep going.
-- **It works the way you do.** The stack, the architecture and how much the agent decides alone are up to you.
-
 ## See it in action
 
-A shortened example, from a library that splits bills between friends.
+A shortened example, from a booking app.
 
 ```text
-You:      /waystone:brainstorm split a bill by weight
-Waystone: Who gets the leftover cents? I suggest the largest remainders,
-          with ties going to whoever comes first.
-You:      Agreed. Percentages stay out.
-Waystone: Saved in docs/blocks/b1-split-by-weight.md. Ready for the spec.
+You:      /waystone:brainstorm I want customers to be able to cancel a booking
+
+Waystone: How late can they cancel? I suggest up to 24 hours before, so
+          someone else has time to take the slot.
+
+You:      Sounds good. Refunds can wait.
+
+Waystone: Got it, I saved both decisions. Shall we write the spec?
 
 You:      /waystone:spec
-Waystone: 9 criteria, each with its proof. 1 task, sensitive because it handles money.
-          I added one thing: totals above the safe integer limit are rejected.
-          Do you approve?
+
+Waystone: The spec has 4 criteria and 2 tasks. I added a case we had not
+          talked about. If the booking is already canceled, the app says so
+          and does not cancel it again. Do you approve?
+
 You:      Approved.
 
-You:      /waystone:implement autonomous
-Waystone: Task 1 built and tested. A separate reviewer approved it before the commit.
+You:      /waystone:implement
 
-Waystone: B1 is ready for you to validate. 9 of 9 tests pass.
-          Here is what to run and what you should see.
-You:      You can close it.
+Waystone: Both tasks are done and the tests pass. The review found a time zone
+          bug, which I fixed. The app is running at localhost:3000 for you to
+          try the cancellation.
+
+You:      I tried it and it works. You can close it.
 ```
 
 ## How it works

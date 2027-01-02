@@ -12,7 +12,16 @@
 
 O Waystone é um plugin para o Claude Code e o Antigravity, feito para projetos de pequeno e médio porte, de devs solo ou equipes pequenas. Você define com o agente o que vai ser construído e aprova uma spec de uma página. Ele implementa e testa, outro agente faz o review, e você valida o resultado.
 
-[Quick start](#quick-start) · [Por que usar](#por-que-usar) · [Como funciona](#como-funciona) · [Comandos](#comandos) · [Review](#review) · [O que entra no repo](#o-que-entra-no-repo)
+[Por que usar](#por-que-usar) · [Quick start](#quick-start) · [Como funciona](#como-funciona) · [Comandos](#comandos) · [Review](#review) · [O que entra no repo](#o-que-entra-no-repo)
+
+## Por que usar
+
+Quem já usou um framework de SDD em um projeto menor deve conhecer a situação. Você pede uma funcionalidade simples, o agente abre vários subagentes, gera uma pilha de arquivos Markdown e gasta boa parte dos tokens antes de chegar ao código. O Waystone mantém a spec e o review, e corta o resto.
+
+- **Você fica no controle.** Nenhum bloco é implementado sem a sua aprovação nem fechado sem a sua validação.
+- **O contexto fica enxuto.** A spec cabe em uma página, e cada agente lê só o que a tarefa pede.
+- **Nada se perde entre sessões.** Decisões e andamento ficam no repo, então dá para usar `/clear` ou trocar de ferramenta e continuar.
+- **Segue o seu jeito de trabalhar.** A stack, a arquitetura e a autonomia do agente são escolhas suas.
 
 ## Quick start
 
@@ -65,38 +74,35 @@ agy plugin install https://github.com/vbaggio/waystone
 
 </details>
 
-## Por que usar
-
-Quem já usou um framework de SDD em um projeto menor deve conhecer a situação. Você pede uma funcionalidade simples, o agente abre vários subagentes, gera uma pilha de arquivos Markdown e gasta boa parte dos tokens antes de chegar ao código. O Waystone mantém a spec e o review, e corta o resto.
-
-- **Você fica no controle.** Nenhum bloco é implementado sem a sua aprovação nem fechado sem a sua validação.
-- **O contexto fica enxuto.** A spec cabe em uma página, e cada agente lê só o que a tarefa pede.
-- **Nada se perde entre sessões.** Decisões e andamento ficam no repo, então dá para usar `/clear` ou trocar de ferramenta e continuar.
-- **Segue o seu jeito de trabalhar.** A stack, a arquitetura e a autonomia do agente são escolhas suas.
-
 ## Veja na prática
 
-Um exemplo resumido, em uma biblioteca que divide contas entre amigos.
+Um exemplo resumido, em um app de agendamento.
 
 ```text
-Você:     /waystone:brainstorm dividir a conta por peso
-Waystone: Quem fica com os centavos que sobram? Sugiro os maiores restos
-          e, no empate, quem vem primeiro.
-Você:     Concordo. Porcentagem fica de fora.
-Waystone: Gravado em docs/blocks/b1-split-by-weight.md. Pronto para a spec.
+Você:     /waystone:brainstorm quero que o cliente possa cancelar um horário
+
+Waystone: Até quando ele pode cancelar? Sugiro até 24 horas antes, para dar
+          tempo de outra pessoa ocupar a vaga.
+
+Você:     Pode ser. Reembolso fica para depois.
+
+Waystone: Certo, anotei as duas decisões. Podemos escrever a spec?
 
 Você:     /waystone:spec
-Waystone: 9 critérios, cada um com a sua prova. 1 tarefa, sensível porque mexe com dinheiro.
-          Acrescentei um ponto: total acima do limite seguro de inteiros é recusado.
-          Você aprova?
+
+Waystone: A spec ficou com 4 critérios e 2 tarefas. Incluí um caso que não
+          conversamos. Se o horário já foi cancelado, o app avisa e não
+          cancela de novo. Você aprova?
+
 Você:     Aprovado.
 
-Você:     /waystone:implement autonomous
-Waystone: Tarefa 1 feita e testada. Outro agente fez o review e aprovou antes do commit.
+Você:     /waystone:implement
 
-Waystone: O B1 está pronto para você validar. 9 de 9 testes passam.
-          Veja o que rodar e o que deve aparecer.
-Você:     Pode fechar.
+Waystone: As 2 tarefas estão prontas, e os testes passaram. O review encontrou
+          um erro de fuso horário, que já corrigi. O app está aberto em
+          localhost:3000 para você testar o cancelamento.
+
+Você:     Testei e funcionou. Pode fechar.
 ```
 
 ## Como funciona
