@@ -11,7 +11,7 @@ Skip what the repo, the docs or the conversation already answer.
 3. The sensitive areas. Suggest them from the product and the code.
 4. The two or three rules the product must never break.
 
-The code architecture is also asked, in its own step of the skill.
+The code architecture (step 4 of the skill) and the review lenses (item 6 of step 5) are also asked.
 
 ## Choices
 
@@ -21,7 +21,8 @@ The code architecture is also asked, in its own step of the skill.
 | Parallel agents | 3, and up to 5 if the user wants |
 | Reserved to the approver | new technology or library, global state, product scope, visual direction |
 | Lenses | the five core ones; `react` if the project uses React; `ui` if it has screens |
-| "You can close it" authorizes | push, pull request and merge with CI green |
+| Reviewers | `one` |
+| Closing a block does | push, pull request and merge with CI green |
 | Branches | `b<n>-<name>` for a block, `fix/<name>` for a small fix, always from the remote base branch |
 | Docs folder | `docs/`, unless it is already used for something else, such as a published site |
 | Commands | the ones found in the repo |

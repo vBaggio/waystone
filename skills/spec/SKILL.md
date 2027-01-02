@@ -15,6 +15,7 @@ Rules:
 - Every criterion says how it is proven. Without proof, it is not a criterion.
 - Up to five tasks. If it does not fit, split the block. A task delivers testable behavior, not a layer. The exception is a backend and a frontend that can be built at the same time, each with its own tests: settle the contract between them in the spec first.
 - Divide the work so that independent tasks can run in parallel, and fill in "depends on" and "touches" with care, because that is what decides it. Do not split a task only to have more agents.
+- **Review focus** is for what matters in this block and the lenses do not cover, such as the speed of an import or compatibility with old data. Suggest one only when there is a reason, and leave `none` otherwise.
 - Mark as **sensitive** every task that touches a sensitive area of `.waystone/config.md`.
 - Mark as **pattern** the first task of its kind, such as the first module or the first screen. The rest of the project will copy it, so it gets its own stop.
 - The spec is enough for the agent: point to the files and the exact sections each task uses. Do not paste code or repeat what is in the docs.
@@ -30,6 +31,7 @@ Write it in the docs language.
 
 **Status:** draft | waiting for approval | approved on <date> | done on <date>
 **Mode:** copilot | autonomous
+**Review focus:** none | <what this block needs looked at with more attention, or an extra lens>
 
 ## Result
 Filled in at the end, by `/waystone:review`.

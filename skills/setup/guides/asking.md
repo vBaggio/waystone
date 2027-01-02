@@ -15,16 +15,16 @@ Example:
 
 > When something comes up that the spec did not settle, what should the agent do?
 > - **Stop and ask me (copilot, recommended):** the project is new, so its patterns are still being set.
-> - **Decide and write it down (autonomous):** you see the choices at the end of the block.
+> - **Decide and write it down (autonomous):** it also closes the block by itself, and you see the choices in the overview.
 >
-> Either way you approve the spec first and validate the result. You can change it for each block.
+> Either way you approve the spec first. You can change it for each block.
 
 What the words mean:
 
 | Word | Meaning |
 | --- | --- |
-| Block | a piece of work with its own branch, a one-page spec and a validation at the end |
-| Mode | what the agent does with a decision the spec did not settle: stop and ask (copilot), or decide and write it down (autonomous) |
+| Block | a piece of work with its own branch, a one-page spec and a review at the end |
+| Mode | what the agent does with a decision the spec did not settle: stop and ask (copilot), or decide, write it down and close the block without asking (autonomous) |
 | Rigor | how much of the approved code architecture the review enforces: any rule (strict), only folders, layers and dependencies (guided), or none (free) |
 | Sensitive area | where a mistake costs the most, so each task there gets one more review |
 | Lens | a point of view the reviewer checks the code from, such as security or architecture |

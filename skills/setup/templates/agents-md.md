@@ -16,8 +16,8 @@ Where the project is now: @.waystone/state.md. Read it at the start, unless its 
 
 - When resuming, check the spec against `git status` and `git log`.
 - A small fix, outside the sensitive areas and with no change in agreed behavior, skips brainstorm and spec: own branch, a fix with a test, one `waystone:reviewer` in one round, and <approver>'s approval.
-- New branches start from the base branch after a `git fetch`, with `--no-track`. Extra work never starts from a block that was not validated yet.
-- Push, pull request and merge only with <approver>'s approval.
+- New branches start from the base branch after a `git fetch`, with `--no-track`. Extra work never starts from a block that was not closed yet.
+- Push, pull request and merge only with <approver>'s approval. The exception is closing a block in autonomous mode, which does what `.waystone/config.md` allows.
 
 ## What to read and write
 

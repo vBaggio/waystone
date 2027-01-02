@@ -44,7 +44,9 @@ Up to how many implementers work at the same time, on tasks that do not depend o
 - **Base branch:** `origin/main`
 - **Protected branches:** `main`
 - **Block branch:** `b<n>-<name>`; small fix: `fix/<name>`
-- **"You can close it" authorizes:** <push | push and pull request | push, pull request and merge with CI green>
+- **Closing a block does:** <push | push and pull request | push, pull request and merge with CI green>
+
+In copilot mode this happens when the approver closes the block. In autonomous mode it happens without asking.
 
 ## Docs
 
@@ -54,5 +56,8 @@ The names inside it are fixed, so every skill and agent finds them: `product.md`
 
 ## Lenses
 
-- **Core:** behavior, bugs, security, architecture, code
-- **Extra:** <name, file in `.waystone/lenses/` and when it applies, or none>
+- **Core:** behavior, bugs, security, <architecture, code>
+- **Reviewers:** <one | split>
+- **Extra:** <one per line: name, file in `.waystone/lenses/`, when it applies and, if it needs full attention, `own reviewer`; or none>
+
+`one`: a single reviewer does the final review of a block, with every lens except `ui`. `split`: architecture, code and extras get a second reviewer, which spends more tokens.

@@ -12,7 +12,7 @@ Read `.waystone/config.md` first. If it does not exist, ask the user to run `/wa
 
 **Before:** check the branch, that the spec is approved, and `git status`. Uncommitted changes can be an interrupted task: understand them before going on, and discard nothing without asking.
 
-**Mode:** the one written with the command wins, then a request from the user in this conversation, then the spec, then the default in `.waystone/config.md`. A `/goal`, or asking you to decide and report at the end, means autonomous.
+**Mode:** the one written with the command wins, then a request from the user in this conversation, then the spec, then the default in `.waystone/config.md`. A `/goal`, or asking you to decide and report at the end, means autonomous. If it is not the one in the spec, change it there, because `/waystone:review` follows it.
 
 For each open task, in dependency order:
 
@@ -38,8 +38,8 @@ Give each agent its own Git worktree (in Claude Code, `isolation: worktree`; in 
 - A decision outside the spec, a change to the spec or a criterion met with a caveat: choose carefully, record it in Deviations as "decided by the agent", with the reason, and go on. Answer the implementer's questions yourself.
 - What `.waystone/config.md` reserves to the approver stays reserved: take the path that does not need it, and record the option.
 - A blocking item left outside the sensitive areas: record it in Deviations and go on.
-- A pattern task: check it yourself, write its path in the rules, go on, and show it in the presentation.
+- A pattern task: check it yourself, write its path in the rules, go on, and show it in the overview.
 - Stop only for serious risk: something that cannot be undone, data loss, or a blocking item left in a sensitive area. Before stopping, finish the tasks that do not depend on it.
-- Validating the block, push, pull request and merge still belong to the approver.
+- `/waystone:review` closes the block without asking, and does only what **Closing a block does** allows in `.waystone/config.md`.
 
 With every task marked, continue to `/waystone:review`.

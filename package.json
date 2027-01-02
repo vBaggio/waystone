@@ -1,6 +1,6 @@
 {
   "name": "waystone-sdd",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Lightweight, flexible spec-driven development for Claude Code and Antigravity.",
   "type": "module",
   "bin": { "waystone": "bin/waystone.js" },

@@ -55,15 +55,20 @@ Ask only what the repo cannot tell you. Use the question tool if there is one, a
 
 1. **Product:** what it does, for whom, and the two or three rules that must never break.
 2. **People and language:** who approves, which areas they know less (those get extra lenses and plainer explanations), the language for conversation and docs, and the language for code.
-3. **Mode:** copilot stops at open decisions and pattern tasks. Autonomous decides, records, and brings everything at the end. This is the default; each block can change it. Also how many implementers can work at the same time: 3 is the standard and 5 the most. More is faster and spends tokens faster too.
+3. **Mode:** copilot stops at open decisions and pattern tasks. Autonomous decides, records, closes the block without asking and brings everything at the end. This is the default; each block can change it. Also how many implementers can work at the same time: 3 is the standard and 5 the most. More is faster and spends tokens faster too.
 4. **Sensitive areas:** where a mistake costs the most, such as login, separation between customers, payments or untrusted files. Suggest them from the product and the code.
 5. **Commands:** affected tests, full check, how to run the app with throwaway data, and any check that CI does not run.
-6. **Lenses**, the points of view of the review: behavior, bugs, security, architecture and code are always on. Offer `react` and `ui` if they fit, and propose one for any area the approver knows less.
-7. **Closing:** what "you can close it" authorizes: push only, push and pull request, or also the merge with CI green.
+6. **Review lenses**, the points of view the final review uses. Ask this in both paths, as one question with the proposal ready for this project:
+   - **Standard:** one reviewer with behavior, bugs, security, architecture and code, plus `react` if the project uses React, and another one for `ui` if it has screens.
+   - **Suggested for this project:** at most one or two more, only when the product or the code clearly asks for it, with the reason. Examples: performance in something that processes large files, accessibility in a public site, a legal rule in health or finance, or an area the approver knows less. With no clear reason, suggest none.
+   - **The user can add** any other, and **remove** what they do not want: architecture, code, `react` and `ui` can go. Behavior, bugs and security stay, because closing a block depends on them. In the custom path, say that architecture and code can have a reviewer of their own (`split`), which may find more details there and spends more tokens.
+
+   A new lens is a short file with what to look for, how to check it and what not to ask for. Show it before writing.
+7. **Closing:** what closing a block does: push only, push and pull request, or also the merge with CI green. Say that in copilot mode it waits for the user to close the block, and that in autonomous mode it happens without asking, including the merge if it is in.
 8. **Docs folder:** `docs/`, unless it already has another use.
 
 **Not configurable, in either path.** If asked, explain that these are what makes the workflow hold:
-- The user approves the spec and validates the end of the block.
+- The user approves the spec. In copilot mode they also close the block, after validating it or only reading the overview.
 - Sensitive tasks are reviewed before the commit.
 - Review is one round. It fixes what is blocking and the small objective fixes, and the rest is the approver's choice.
 - The agent stops before anything that cannot be undone.

@@ -10,18 +10,21 @@
 
 **The lightweight, flexible alternative to traditional spec-driven development (SDD) frameworks.**
 
-Waystone is a plugin for Claude Code and Antigravity, made for small and medium projects by solo devs or small teams. You work out with the agent what to build and approve a one-page spec. It builds and tests, another agent does the review, and you validate the result.
+Waystone is a plugin for solo devs and small teams who are building an MVP, getting a startup off the ground or growing a product.
+
+It keeps the best of SDD without the weight that usually comes with it. You decide what to build, approve a one-page spec before any code is written and choose how closely to follow the work. The agent builds and tests, and another one does the review.
 
 [Why use it](#why-use-it) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Commands](#commands) · [Review](#review) · [What goes into your repo](#what-goes-into-your-repo)
 
 ## Why use it
 
-If you have used an SDD framework on a smaller project, you probably know how it goes. You ask for a simple feature, and the agent starts several subagents, writes a pile of Markdown files and spends a good part of your tokens before it gets to the code. Waystone keeps the spec and the review, and cuts the rest.
+Many SDD frameworks are designed for larger projects, or for people who would rather leave the technical decisions to the agent. On a product that is still finding its scale, they tend to be heavy. You ask for a simple feature, and the agent starts several subagents, writes a pile of Markdown files and spends a good part of your tokens before it gets to the code.
 
-- **You stay in control.** No block gets built without your approval or closed without your validation.
+Waystone keeps only the steps that help at this stage, and you set up the rest your way.
+
+- **You stay in control.** The stack, the architecture and how much the agent decides alone are up to you. Even on its own, it does not adopt a new technology or change the product scope without your approval.
 - **Context stays small.** The spec fits on one page, and each agent reads only what its task needs.
 - **Nothing gets lost between sessions.** Decisions and progress live in the repo, so you can run `/clear` or switch tools and keep going.
-- **It works the way you do.** The stack, the architecture and how much the agent decides alone are up to you.
 
 ## Quick start
 
@@ -99,22 +102,27 @@ You:      Approved.
 You:      /waystone:implement
 
 Waystone: Both tasks are done and the tests pass. The review found a time zone
-          bug, which I fixed. The app is running at localhost:3000 for you to
-          try the cancellation.
+          bug, which I fixed. I tried the cancellation in the app and it works.
+          Nothing is left open. Can I close the block, or do you want to
+          validate it first?
 
-You:      I tried it and it works. You can close it.
+You:      You can close it.
 ```
 
 ## How it works
 
-```text
-once per project     setup  (calls kickoff if the direction is not clear)
+`setup` runs once per project. After that, the work is divided into blocks, such as a screen or an integration. Each block has its own branch and goes through four steps:
 
-for each block       brainstorm  →  spec  →  implement  →  review
-you                  decide         approve                 validate and close
-```
+| Step | What the agent does | What you do |
+| --- | --- | --- |
+| 1. `brainstorm` | asks, researches and recommends | decide what is in and what is out |
+| 2. `spec` | writes the one-page spec | approve it or ask for changes |
+| 3. `implement` | writes the code and the tests | answer questions that come up |
+| 4. `review` | checks, fixes and shows what was done | close the block or validate it first |
 
-A block is a piece of work with its own branch, such as a screen or an integration. Its file starts as a draft, becomes the spec and ends with a summary for whoever works on the next one.
+This is copilot mode, the default. In autonomous mode, the agent does the last two steps without stopping and shows you everything at the end.
+
+Each block has a single file. It starts as a draft, becomes the spec and ends with a summary for whoever works on the next one.
 
 Small fixes do not need a spec. Ask for the fix, and the agent creates a branch, fixes it, tests it, gets it reviewed and asks for your approval.
 
@@ -146,19 +154,19 @@ Writes the spec with the goal, the acceptance criteria and the tasks. Each crite
 
 An agent builds each task with tests, and the main session checks the work and makes one commit per task. Independent tasks, such as backend and frontend, run in parallel with up to 3 agents, and you can raise that limit to 5.
 
-In copilot mode, the default, the agent stops and asks when it meets a decision the spec did not settle. With `/waystone:implement autonomous`, it decides, writes it down and shows you at the end. In both modes, you still approve the spec and validate the block.
+In copilot mode, the default, the agent stops and asks when it meets a decision the spec did not settle. With `/waystone:implement autonomous`, it decides, writes it down, closes the block without stopping and shows you everything at the end. In both modes, you still approve the spec.
 
 ### `/waystone:review`
 
-Runs every check, reviews the whole block and prepares your validation, with the app running on test data or the commands for you to check. When you answer "you can close it", it does the push, the pull request or the merge, depending on what you allowed in the setup.
+Runs every check, reviews the whole block, tries the result and gives you an overview of what was done and what is left to decide. In copilot mode, it asks if it can close the block or if you want to validate it first. In autonomous mode, it closes the block by itself, and stops only if something serious is left. Closing does the push, the pull request or the merge, depending on what you allowed in the setup.
 
 ## Review
 
-The reviewer is an agent that did not write the code. It looks at behavior, bugs, security, architecture and code quality. There are also ready-made lenses for React and UI, and you can create your own.
+The reviewer is an agent that did not write the code. It looks at behavior, bugs, security, architecture and code quality. There are ready-made lenses for React and UI, and you can create one for what matters in your project, as in `/waystone:setup add a performance lens`. To give extra attention to something in a single block, say it in the spec or in the command, as in `/waystone:review look closely at the import speed`.
 
 Tasks in sensitive areas, such as login and payments, get one more review before the commit.
 
-Anything blocking is fixed right away. Small, objective problems are fixed together at the end of the block. Anything with a cost or a trade-off comes to you, with a recommendation. There is only one round. Only fixes in sensitive areas go back to the reviewer, once.
+Anything blocking is fixed right away. Small, objective problems are fixed together at the end of the block. Anything with a cost or a trade-off comes to you, with a recommendation. In autonomous mode, it is written down in `docs/debts.md`. There is only one round. Only fixes in sensitive areas go back to the reviewer, once.
 
 In the setup you also choose the rigor, which is how much the review enforces the architecture you approved.
 
